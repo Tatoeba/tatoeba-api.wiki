@@ -1,7 +1,6 @@
 ## Preface
 Tatoeba API uses JSON-RPC 2.0 as a protocol for description of request and response objects.
 
-
 ### API versioning
 Each request and response must contain a version field:
 `... , "params":{"ver":1, ...},...`
@@ -10,15 +9,59 @@ Versioning methods and responses instead of minor versioning the whole API is th
 ### Pagination
 Whenever a processed query generates a long list of results, not all the results are sent back to the client.
 
+### Examples in this document
+A whole JSON-RPC 2.0 Request object.
+`
+{  
+    "jsonrpc" : "2.0",  
+    "id" : 123,  
+    "method" : "search",   
+    "params" : {  
+        "query" : "ik honger",  
+        "from" : "nld",  
+        "to" : "eng",  
+        "paginate" : 15,  
+        "indirect" : true,  
+        "ver" : 1  
+    }  
+}
+`
+Fields "jsonrpc", "id", "method" and "params" are covered by [JSON-RPC 2.x specification](http://www.jsonrpc.org/specification) and are not included into the examples in this document. Hence, the method "search" will looks as following:
+
+`{  
+        "query" : "ik honger",  
+        "from" : "nld",  
+        "to" : "eng",  
+        "paginate" : 15,  
+        "indirect" : true,  
+        "ver" : 1  
+}`
+
+
 
 ## API reference
 ### Search()
-##### Parameters:
-**query** - A string to be used as a search query by the server. Cannot be empty!
-**from** - Source language. The language of the query string. Default value: "eng".
-**to** - Destination language. The language to translate the found results to. Default value: "eng".
-**paginate** - Number of the page to display (see "Pagination"). Default value: 0. I.e. the first page.
-**indirect** - 
-**ver** - 
+##### --> Parameters:
+**query** [string] - A string to be used as a search query by the server. Cannot be empty!  
+**from** [string]  - Source language. The language of the query string. Default value: "eng".  
+**to** [string] - Destination language. The language to translate the found results to. Default value: "eng".  
+**paginate** [int] - Number of the page to display (see "Pagination"). Default value: 0. I.e. the first page.  
+**indirect** [boolean] - Should the indirect translations be displayed or not? [**TODO**: add a reference to a place, where the indirect translations are explained]
+**ver** [int] - version of the method.
 
-asdfasdf sadf 
+##### --> Example:
+`
+{
+    "jsonrpc" : "2.0",
+    "id" : 123,
+    "method" : "search", 
+    "params" : {
+        "query" : "ik honger",
+        "from" : "nld",
+        "to" : "eng",
+        "paginate" : 15,
+        "indirect" : true,
+        "ver" : 1
+    }
+}
+`
