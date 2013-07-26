@@ -45,7 +45,7 @@ Fields "jsonrpc", "id", "method" and "params" are covered by [JSON-RPC 2.x speci
 **query** [string] - A string to be used as a search query by the server. Cannot be empty!  
 **from** [string]  - Source language. The language of the query string. Default value: "eng".  
 **to** [string] - Destination language. The language to translate the found results to. Default value: "eng".  
-**paginate** [int] - Number of the page to display (see "Pagination"). Default value: 0. I.e. the first page.  
+**paginate** [int] - Number of the page to display (see ["Pagination"](http://github.com/trang/tatoeba-api/wiki/Tatoeba-API-specification#pagination)). Default value: 0. I.e. the first page.  
 **indirect** [boolean] - Should the indirect translations be displayed or not? [**TODO**: add a reference to a place, where the indirect translations are explained]
 **ver** [int] - version of the method.
 
