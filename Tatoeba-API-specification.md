@@ -26,17 +26,17 @@ A whole JSON-RPC 2.0 Request object.
     }  
 }
 `
-Fields "jsonrpc", "id", "method" and "params" are covered by [JSON-RPC 2.x specification](http://www.jsonrpc.org/specification) and are not included into the examples in this document. Hence, the method "search" will looks as following:
-
-`{  
+Fields "jsonrpc", "id", "method" and "params" are covered by [JSON-RPC 2.x specification](http://www.jsonrpc.org/specification). They are considered to be a part of "the header" and are not going to be included into the examples in this document. Hence:
+`
+{  
         "query" : "ik honger",  
         "from" : "nld",  
         "to" : "eng",  
         "paginate" : 15,  
         "indirect" : true,  
         "ver" : 1  
-}`
-
+}
+`
 
 
 ## API reference
