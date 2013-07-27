@@ -72,4 +72,4 @@ Fields "jsonrpc", "id", "method", "params" and "result" are covered by [JSON-RPC
 
 **ver** [int] - version of the method.
 
- The unordered nested lists seem in this wiki seem to be hard to make. Giving up for tonight.
+ The unordered nested lists in this wiki seem to be hard to make. Giving up for tonight.
