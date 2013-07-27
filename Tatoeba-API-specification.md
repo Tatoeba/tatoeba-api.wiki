@@ -46,108 +46,74 @@ Hence:
 
 ### search() request
 ~~~
-        "query" : "ik honger", // string; A string to be used as a search query by the server. 
-        "from" : "nld",        // string; the language of the query string, "eng" by default.
+        "query": "honger",     // string; A string to be used as a search query by the server. 
+        "from" : "nld",        // string; the language of the query string, "eng" by default. 
         "to" : "eng",          // string; the language to translate results to, "eng" by default.
         "paginate" : 15,       // int; number of the page to display, 0 by default. [1]
         "indirect" : true,     // boolean; should the indirect translations be displayed or not?[2]
         "ver" : 1              // int; version of the method.
 ~~~
-[1] - see ["Pagination"](http://github.com/trang/tatoeba-api/wiki/Tatoeba-API-specification#pagination)
+[1] - See ["Pagination"](http://github.com/trang/tatoeba-api/wiki/Tatoeba-API-specification#pagination).  
 [2] - **TODO:** add a reference to a page, where the indirect translations are explained.
 
 ### search() response
+The key part of the response consists of the array with sentences. 
+* Each top-level object contains the "text" field with a sentence, that satisfied the search criteria. 
+* Each top-level object might have the "direct" array, filled with the translations of the sentence to the destination language. If no translations were found for the sentence, the "direct" field is left uninitialized.
+* Each top-level object might have the "indirect" array, filled with the indirect translations of the sentence to the destination language. If no indirect translations were found for the sentence or the indirect translations were disabled, the "indirect" field is left uninitialized.
+
 ~~~
-        "ver" : 1,
-        "sentences" : [
-            {
-                "text" : "Ik heb honger",
-                "lang" : "nld",
-                "sent_id" : 134
-                "direct": [ 
-                    {
-                        "text" : "I am hungry",
-                        "lang" : "eng",
-                        "sent_id" : 43134
-                    },
-                    {
-                        "text" : "I have hunger",
-                        "lang" : "eng",
-                        "sent_id" : 3134
-                    }  
-                ],
-                "indirect" : [ 
-                    { 
-                        "text" : "I am hungry",
-                        "lang": "eng",
-                        "sent_id" : 134
-                    },
-                    {
-                        "text" : "I have hunger",
-                        "lang" : "eng",
-                        "sent_id" : 134
-                    }  
-                ]
-            }
-            ,
-            {
-                "text" : "Ik heb honger",
-                "lang" : "nld",
-                "sent_id" : 134
-                "direct": [ 
-                    {
-                        "text" : "I am hungry",
-                        "lang" : "eng",
-                        "sent_id" : 43134
-                    },
-                    {
-                        "text" : "I have hunger",
-                        "lang" : "eng",
-                        "sent_id" : 3134
-                    }  
-                ],
-                "indirect" : [ 
-                    { 
-                        "text" : "I am hungry",
-                        "lang": "eng",
-                        "sent_id" : 134
-                    },
-                    {
-                        "text" : "I have hunger",
-                        "lang" : "eng",
-                        "sent_id" : 134
-                    }  
-                ]
-            }
-            ,
-            {
-                "text" : "Ik heb honger",
-                "lang" : "nld",
-                "sent_id" : 134
-                "direct": [ 
-                    {
-                        "text" : "I am hungry",
-                        "lang" : "eng",
-                        "sent_id" : 43134
-                    },
-                    {
-                        "text" : "I have hunger",
-                        "lang" : "eng",
-                        "sent_id" : 3134
-                    }  
-                ],
-                "indirect" : [ 
-                    { 
-                        "text" : "I am hungry",
-                        "lang": "eng",
-                        "sent_id" : 134
-                    },
-                    {
-                        "text" : "I have hunger",
-                        "lang" : "eng",
-                        "sent_id" : 134
-                    }  
-                ]
-            }
-        ]
+"ver" : 1,
+"sentences" : [
+	{
+		"text" : "Ik heb honger.",
+		"lang" : "nld", // source language, corresponds to the "from" in request.
+		"sent_id" : 123
+		"direct": [ 
+			{
+				"text" : "I am hungry.",
+				"lang" : "eng", // destination language, 
+                                                // corresponds to the "to" in request
+				"sent_id" : 234 // the sentence ID in the database
+			},
+			{
+				"text" : "I have hunger.",
+				"lang" : "eng",
+				"sent_id" : 235
+			}  
+		],
+		"indirect" : [ 
+			{ 
+				"text" : "I want to eat.",
+				"lang": "eng",
+				"sent_id" : 678
+			},
+			{
+				"text" : "I am starving.",
+				"lang" : "eng",
+				"sent_id" : 789
+			}  
+		]
+	},			
+	{
+		"text" : "Heeft u honger?",
+		"lang" : "nld",
+		"sent_id" : 223
+		"direct": [ 
+			{
+				"text" : "Are you hungry?",
+				"lang" : "eng",
+				"sent_id" : 568
+			}
+		],
+		"indirect" : [ 
+			{ 
+				"text" : "Do you want to eat?",
+				"lang": "eng",
+				"sent_id" : 998
+			}
+		]
+	}
+]
+
 ~~~
