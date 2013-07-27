@@ -45,6 +45,7 @@ Hence:
 ## API reference
 
 ### search() request
+Performs the search of the given key words in the Tatoeba DB.
 ~~~
         "query": "honger",     // string; A string to be used as a search query by the server. 
         "from" : "nld",        // string; the language of the query string, "eng" by default. 
@@ -57,7 +58,7 @@ Hence:
 [2] - **TODO:** add a reference to a page, where the indirect translations are explained.
 
 ### search() response
-The key part of the response consists of the array with sentences. 
+Returns the search results. The key part of the response consists of the array with sentences. 
 * Each top-level object contains the "text" field with a sentence, that satisfied the search criteria. 
 * Each top-level object might have the "direct" array, filled with the translations of the sentence to the destination language. If no translations were found for the sentence, the "direct" field is left uninitialized.
 * Each top-level object might have the "indirect" array, filled with the indirect translations of the sentence to the destination language. If no indirect translations were found for the sentence or the indirect translations were disabled, the "indirect" field is left uninitialized.
@@ -73,7 +74,7 @@ The key part of the response consists of the array with sentences.
 			{
 				"text" : "I am hungry.", // the first direct translation
 				"lang" : "eng", // destination language, corresponds to the "to" in request
-				"sent_id" : 234 // the sentence ID in the database
+				"sent_id" : 234 // int; the sentence ID in the database
 			},
 			{
 				"text" : "I have hunger.", // the second direct translation
@@ -116,3 +117,13 @@ The key part of the response consists of the array with sentences.
 ]
 
 ~~~
+
+### getSentenceDetails() request
+Requests details of one sentence, specified by its ID.
+~~~
+        "sent_id": 8341     // int; the ID of the sentence to be looked up
+        "indirect" : true,  // boolean; should the indirect translations be included?
+        "ver" : 1           // int; version of the request
+~~~
+
+### getSentenceDetails() response
