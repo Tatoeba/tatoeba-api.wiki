@@ -7,10 +7,10 @@ Each request and response must contain a version field:
 Versioning methods and responses is there to provide a greater flexibility. Each time the argument list of a method is modified, the version of the method has to be increased by one. The server must be aware of all the previous versions and must be able to execute the older versions of the methods in order to maintain the backward compatibility with the outdated clients. The version of response returned by the server has to match the version of the request sent by the client. 
 
 ### Pagination
-Whenever a processed query generates a long list of results, not all the results are sent back to the client. The client has to specify a page of results to be returned. **TODO: How do we define the length of a page?**
+Whenever a processed query generates a long list of results, not all the results are sent back to the client. The client has to specify a page of results to be returned. If no page is specified, the first page (number 0) is returned. **TODO:** How do we define the length of a page?
 
 ### Language codes
-**TODO: What particular codes are used to represent the languages?**
+**TODO:** What particular codes are used to represent the languages?
 
 ### Examples in this document
 A whole JSON-RPC 2.0 Request object.
@@ -43,35 +43,13 @@ Hence:
 
 
 ## API reference
-### Search()
-##### --> Parameters:
-**query** [string] - A string to be used as a search query by the server. Cannot be empty!  
-**from** [string]  - Source language code. The language of the query string. Default value: "eng".  
-**to** [string] - Destination language code. The language to translate the found results to. Default value: "eng".  
-**paginate** [int] - Number of the page to display (see ["Pagination"](http://github.com/trang/tatoeba-api/wiki/Tatoeba-API-specification#pagination)). Default value: 0. I.e. the first page.  
-**indirect** [boolean] - Should the indirect translations be displayed or not? **TODO**: add a reference to a place, where the indirect translations are explained.
-**ver** [int] - version of the method.
-
-##### --> Example:
-`
-        "query" : "ik honger",
-        "from" : "nld",
-        "to" : "eng",
-        "paginate" : 15,
+### Search() request
+~~~
+        "query" : "ik honger", //string; A string to be used as a search query by the server. 
+        "from" : "nld", //string; the language of the query string, "eng" by default.
+        "to" : "eng", //string; the language to translate the search results to, "eng" by default.
+        "paginate" : 15, Number of the page to display, 0 by default. [1]
         "indirect" : true,
         "ver" : 1
-`
-##### <-- Parameters:
-
-**sentences** [array] - array of the sentence objects
-* **text** [string] - The sentence itself.
-* **lang** [string] - The language code.
-* **sent_id** [int] - ID of the sentence in the Tatoeba DB.
-* **direct** [array] - array of the direct translations
-+ * **text** [string] - The sentence itself.
-+ * **lang** [string] - The language code.
-- * **sent_id** [int] - ID of the sentence in the Tatoeba DB.
-
-**ver** [int] - version of the method.
-
- The unordered nested lists in this wiki seem to be hard to make. Giving up for tonight.
+~~~
+[1] - see ["Pagination"](http://github.com/trang/tatoeba-api/wiki/Tatoeba-API-specification#pagination)
