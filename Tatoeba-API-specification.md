@@ -1,20 +1,20 @@
 ## Preface
-Tatoeba API uses JSON-RPC 2.0 as a protocol for description of request and response objects.
+Tatoeba API uses JSON-RPC 2.0 as a protocol.
 
 ### API versioning
 Each request and response must contain a version field:
 `... , "params":{"ver":1, ...},...`
-Versioning methods and responses instead of minor versioning the whole API is there to provide a greater flexibility. Each time a modification has to be introduced, it can be done within the scope of the argument list of a single method. The server must be aware of all the previous versions and must be able to execute the older versions of the methods in order to maintain the backward compatibility with the outdated clients.
+Versioning methods and responses is there to provide a greater flexibility. Each time the argument list of a method is modified, the version of the method has to be increased by one. The server must be aware of all the previous versions and must be able to execute the older versions of the methods in order to maintain the backward compatibility with the outdated clients. The version of response returned by the server has to match the version of the request sent by the client. 
 
 ### Pagination
-Whenever a processed query generates a long list of results, not all the results are sent back to the client.
+Whenever a processed query generates a long list of results, not all the results are sent back to the client. The client has to specify a page of results to be returned. **TODO: How do we define the length of a page?**
 
 ### Language codes
-**TODO:** Write which codes are used to represent the languages.
+**TODO: What particular codes are used to represent the languages?**
 
 ### Examples in this document
 A whole JSON-RPC 2.0 Request object.
-`
+~~~
 {  
     "jsonrpc" : "2.0",  
     "id" : 123,  
@@ -28,16 +28,18 @@ A whole JSON-RPC 2.0 Request object.
         "ver" : 1  
     }  
 }
-`
-Fields "jsonrpc", "id", "method", "params" and "result" are covered by [JSON-RPC 2.x specification](http://www.jsonrpc.org/specification). They are considered to be a part of "the header" and are not going to be included into the examples in this document. Hence:
-`
+~~~
+Fields "jsonrpc", "id", "method", "params" and "result" are covered by [JSON-RPC 2.x specification](http://www.jsonrpc.org/specification). They are considered to be a part of "the header" and are not going to be included into the examples in this document. 
+
+Hence:
+~~~
         "query" : "ik honger",  
         "from" : "nld",  
         "to" : "eng",  
         "paginate" : 15,  
         "indirect" : true,  
         "ver" : 1  
-`
+~~~
 
 
 ## API reference
