@@ -43,13 +43,111 @@ Hence:
 
 
 ## API reference
-### Search() request
+
+### search() request
 ~~~
-        "query" : "ik honger", //string; A string to be used as a search query by the server. 
-        "from" : "nld", //string; the language of the query string, "eng" by default.
-        "to" : "eng", //string; the language to translate the search results to, "eng" by default.
-        "paginate" : 15, Number of the page to display, 0 by default. [1]
-        "indirect" : true,
-        "ver" : 1
+        "query" : "ik honger", // string; A string to be used as a search query by the server. 
+        "from" : "nld",        // string; the language of the query string, "eng" by default.
+        "to" : "eng",          // string; the language to translate results to, "eng" by default.
+        "paginate" : 15,       // int; number of the page to display, 0 by default. [1]
+        "indirect" : true,     // boolean; should the indirect translations be displayed or not?[2]
+        "ver" : 1              // int; version of the method.
 ~~~
 [1] - see ["Pagination"](http://github.com/trang/tatoeba-api/wiki/Tatoeba-API-specification#pagination)
+[2] - **TODO:** add a reference to a page, where the indirect translations are explained.
+
+### search() response
+~~~
+        "ver" : 1,
+        "sentences" : [
+            {
+                "text" : "Ik heb honger",
+                "lang" : "nld",
+                "sent_id" : 134
+                "direct": [ 
+                    {
+                        "text" : "I am hungry",
+                        "lang" : "eng",
+                        "sent_id" : 43134
+                    },
+                    {
+                        "text" : "I have hunger",
+                        "lang" : "eng",
+                        "sent_id" : 3134
+                    }  
+                ],
+                "indirect" : [ 
+                    { 
+                        "text" : "I am hungry",
+                        "lang": "eng",
+                        "sent_id" : 134
+                    },
+                    {
+                        "text" : "I have hunger",
+                        "lang" : "eng",
+                        "sent_id" : 134
+                    }  
+                ]
+            }
+            ,
+            {
+                "text" : "Ik heb honger",
+                "lang" : "nld",
+                "sent_id" : 134
+                "direct": [ 
+                    {
+                        "text" : "I am hungry",
+                        "lang" : "eng",
+                        "sent_id" : 43134
+                    },
+                    {
+                        "text" : "I have hunger",
+                        "lang" : "eng",
+                        "sent_id" : 3134
+                    }  
+                ],
+                "indirect" : [ 
+                    { 
+                        "text" : "I am hungry",
+                        "lang": "eng",
+                        "sent_id" : 134
+                    },
+                    {
+                        "text" : "I have hunger",
+                        "lang" : "eng",
+                        "sent_id" : 134
+                    }  
+                ]
+            }
+            ,
+            {
+                "text" : "Ik heb honger",
+                "lang" : "nld",
+                "sent_id" : 134
+                "direct": [ 
+                    {
+                        "text" : "I am hungry",
+                        "lang" : "eng",
+                        "sent_id" : 43134
+                    },
+                    {
+                        "text" : "I have hunger",
+                        "lang" : "eng",
+                        "sent_id" : 3134
+                    }  
+                ],
+                "indirect" : [ 
+                    { 
+                        "text" : "I am hungry",
+                        "lang": "eng",
+                        "sent_id" : 134
+                    },
+                    {
+                        "text" : "I have hunger",
+                        "lang" : "eng",
+                        "sent_id" : 134
+                    }  
+                ]
+            }
+        ]
+~~~
