@@ -66,37 +66,36 @@ The key part of the response consists of the array with sentences.
 "ver" : 1,
 "sentences" : [
 	{
-		"text" : "Ik heb honger.",
+		"text" : "Ik heb honger.", // the first sentence in the results
 		"lang" : "nld", // source language, corresponds to the "from" in request.
-		"sent_id" : 123
+		"sent_id" : 123 // the DB id of the sentence
 		"direct": [ 
 			{
-				"text" : "I am hungry.",
-				"lang" : "eng", // destination language, 
-                                                // corresponds to the "to" in request
+				"text" : "I am hungry.", // the first direct translation
+				"lang" : "eng", // destination language, corresponds to the "to" in request
 				"sent_id" : 234 // the sentence ID in the database
 			},
 			{
-				"text" : "I have hunger.",
+				"text" : "I have hunger.", // the second direct translation
 				"lang" : "eng",
 				"sent_id" : 235
 			}  
 		],
 		"indirect" : [ 
 			{ 
-				"text" : "I want to eat.",
+				"text" : "I want to eat.", // the first indirect translation
 				"lang": "eng",
 				"sent_id" : 678
 			},
 			{
-				"text" : "I am starving.",
+				"text" : "I am starving.", // the second indirect translation
 				"lang" : "eng",
 				"sent_id" : 789
 			}  
 		]
 	},			
 	{
-		"text" : "Heeft u honger?",
+		"text" : "Heeft u honger?", // the second sentence in the results
 		"lang" : "nld",
 		"sent_id" : 223
 		"direct": [ 
