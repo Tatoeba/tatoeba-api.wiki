@@ -131,7 +131,7 @@ Returns the search results. The key part of the response consists of the array w
 ### getSentenceDetails() request
 Requests details of one sentence, specified by its ID.
 ~~~
-        "id": 8341     // int; the ID of the sentence to be looked up
+        "id": 8341          // int; the ID of the sentence to be looked up
         "indirect" : true,  // boolean; should the indirect translations be included?
         "ver" : 1           // int; version of the request
 ~~~
