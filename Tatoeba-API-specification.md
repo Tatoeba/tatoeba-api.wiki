@@ -7,10 +7,10 @@ Each request and response must contain a version field:
 Versioning methods and responses is there to provide a greater flexibility. Each time the argument list of a method is modified, the version of the method has to be increased by one. The server must be aware of all the previous versions and must be able to execute the older versions of the methods in order to maintain the backward compatibility with the outdated clients. The version of response returned by the server has to match the version of the request sent by the client. 
 
 ### Pagination
-Whenever a processed query generates a long list of results, not all the results are sent back to the client. The client has to specify a page of results to be returned. If no page is specified, the first page (number 0) is returned. **TODO:** How do we define the length of a page?
+Whenever a processed query generates a long list of results, not all the results are sent back to the client. The client has to specify a page of results to be returned. If no page is specified, the first page (number 0) is returned. **TODO:** How do we define the length of a page? For now we could probably just hardcode it on the server as, say, 15 or 20. The server won't keep any client session data, right? :P
 
 ### Language codes
-**TODO:** What particular codes are used to represent the languages?
+**TODO:** What particular codes are used to represent the languages? Could anyone fill this section in, please?
 
 ### Examples in this document
 A whole JSON-RPC 2.0 Request object.
