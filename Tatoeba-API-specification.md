@@ -69,48 +69,48 @@ Returns the search results. The key part of the response consists of the array w
 	{
 		"text" : "Ik heb honger.", // the first sentence in the results
 		"lang" : "nld", // source language, corresponds to the "from" in request.
-		"sent_id" : 123 // the DB id of the sentence
+		"id" : 123 // the DB id of the sentence
 		"direct": [ 
 			{
 				"text" : "I am hungry.", // the first direct translation
 				"lang" : "eng", // destination language, corresponds to the "to" in request
-				"sent_id" : 234 // int; the sentence ID in the database
+				"id" : 234 // int; the sentence ID in the database
 			},
 			{
 				"text" : "I have hunger.", // the second direct translation
 				"lang" : "eng",
-				"sent_id" : 235
+				"id" : 235
 			}  
 		],
 		"indirect" : [ 
 			{ 
 				"text" : "I want to eat.", // the first indirect translation
 				"lang": "eng",
-				"sent_id" : 678
+				"id" : 678
 			},
 			{
 				"text" : "I am starving.", // the second indirect translation
 				"lang" : "eng",
-				"sent_id" : 789
+				"id" : 789
 			}  
 		]
 	},			
 	{
 		"text" : "Heeft u honger?", // the second sentence in the results
 		"lang" : "nld",
-		"sent_id" : 223
+		"id" : 223
 		"direct": [ 
 			{
 				"text" : "Are you hungry?",
 				"lang" : "eng",
-				"sent_id" : 568
+				"id" : 568
 			}
 		],
 		"indirect" : [ 
 			{ 
 				"text" : "Do you want to eat?",
 				"lang": "eng",
-				"sent_id" : 998
+				"id" : 998
 			}
 		]
 	}
@@ -121,7 +121,7 @@ Returns the search results. The key part of the response consists of the array w
 ### getSentenceDetails() request
 Requests details of one sentence, specified by its ID.
 ~~~
-        "sent_id": 8341     // int; the ID of the sentence to be looked up
+        "id": 8341     // int; the ID of the sentence to be looked up
         "indirect" : true,  // boolean; should the indirect translations be included?
         "ver" : 1           // int; version of the request
 ~~~
