@@ -1,5 +1,5 @@
-Term | definition
----- | ----------
+Term | Definition
+-----|-----------
 **The API** | The API is the set of functions, implemented on the server.
 **The protocol** | The definition of data structures we use to pass back and forth through the API. Mostly it is about the format of the responses.
 **A packet/message** | Both terms refer to one unit of data exchange: either a request or a response.
