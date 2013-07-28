@@ -198,3 +198,9 @@ Requests the content of the wall.
 ### fetchWall() response
 
 **TODO:** Think about optimizing the response format.
+
+## Error codes and messages.
+**TODO:** Add the error codes and messages. Consider these 3 for starters:
+* Sentence (s) not found
+* Incorrect method version
+* Incorrect language
