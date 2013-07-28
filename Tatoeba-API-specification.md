@@ -29,7 +29,9 @@ A whole JSON-RPC 2.0 Request object.
     }  
 }
 ~~~
-Fields "jsonrpc", "id", "method", "params" and "result" are covered by [JSON-RPC 2.x specification](http://www.jsonrpc.org/specification). They are considered to be a part of "the header" and are not going to be included into the examples in this document. 
+Fields "jsonrpc", "id", "method", "params" and "result" are covered by [JSON-RPC 2.x specification](http://www.jsonrpc.org/specification). They are considered to be a part of "the header" and are not going to be included into the examples in this document.  
+
+The "id" field in the examples further in this document has local scope and should be parsed in context of the other fields of the object.
 
 Hence:
 ~~~
