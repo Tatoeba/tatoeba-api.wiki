@@ -137,3 +137,53 @@ Requests details of one sentence, specified by its ID.
 ~~~
 
 ### getSentenceDetails() response
+~~~
+        "sentence" : {
+			"text" : "Ik heb honger.", // the first sentence in the results
+			"lang" : "nld",            // source language, corresponds to the "from" in request.
+			"id" : 123                 // the DB id of the sentence
+            "direct": [ 			   // the direct translations of the sentence
+                {
+					"text" : "I am hungry.", 
+					"lang" : "eng", 
+					"id" : 234 
+                },
+                {
+                    "text" : "I have hunger",
+                    "lang" : "eng",
+                    "id" : 235
+                }  
+            ],
+            "indirect" : [ 			   // the indirect translations of the sentence (if requested)
+                { 
+                    "text" : "I am hungry",
+                    "lang": "eng",
+                    "id" : 134
+                }  
+            ]
+        },
+        "comments" : [
+            {
+                "id" : 134, 					// the comment id in the DB
+                "username" : "Peter", 			// the user who left the comment
+                "date" : "2011-12-20 13:01:43", // the date of the comment
+                "text" : "Yeah. Indeed!"		// the text of the comment
+            }
+            ,
+            {
+                "id" : 455,
+                "username" : "Jack",
+                "date" : "2011-12-21 15:02:21",
+                "text" : "Let us review it once again."
+            }
+            ,
+            {
+                "id" : 457,
+                "username" : "Sander",
+                "date" : "2011-12-21 15:03:01",
+                "text" : "The topic is closed."
+            }
+        ],
+        "ver" : 1
+		
+~~~
