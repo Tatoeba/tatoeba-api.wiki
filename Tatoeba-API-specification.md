@@ -184,6 +184,13 @@ Requests details of one sentence, specified by its ID.
                 "text" : "The topic is closed."
             }
         ],
-        "ver" : 1
+        "ver" : 1   // int; version of the method.
 		
+~~~
+
+### fetchWall() request
+Requests the content of the wall.
+~~~
+        "paginate" : 2, // int; number of the page to display, 0 by default. [1]
+        "ver" : 1       // int; version of the method.
 ~~~
