@@ -31,8 +31,6 @@ A whole JSON-RPC 2.0 Request object.
 ~~~
 Fields "jsonrpc", "id", "method", "params" and "result" are covered by [JSON-RPC 2.x specification](http://www.jsonrpc.org/specification). They are considered to be a part of "the header" and are not going to be included into the examples in this document.  
 
-The "id" field in the examples further in this document has local scope and should be parsed in context of the other fields of the object.
-
 Hence:
 ~~~
         "query" : "ik honger",  
@@ -42,7 +40,17 @@ Hence:
         "indirect" : true,  
         "ver" : 1  
 ~~~
-
+### The "id" field 
+The "id" field in the examples further in this document has a local scope and should be parsed in the context of the other fields of an object.
+~~~
+"sentences" : [
+	{"id" : 523, ...},
+	{"id" : 427, ...},
+	{"id" : 922, ...},
+	...
+]
+~~~
+Here there "id" identifies each individual sentence object and matches the "id" field in the DB.
 
 ## API reference
 
