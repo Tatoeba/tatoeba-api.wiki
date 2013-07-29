@@ -281,7 +281,6 @@ Hence:
 The proposed range of the error codes for the Tatoeba project is -1000..-5000.
 For the details on error representation see "5.1 Error object" at [JSON-RPC 2.0 Specification](http://www.jsonrpc.org/specification).
 
-**TODO:** Add the error codes and messages. Consider these for starters:
 ### Sentence(s) not found
 ~~~
 "code": -1010, 
