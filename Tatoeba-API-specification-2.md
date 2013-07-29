@@ -140,6 +140,7 @@ Requests details of one sentence, specified by its ID.
 ~~~
 
 ### getSentenceDetails() response
+getSentenceDetails() response contains an array of sentences, each of which may have the "direct" and "indirect" arrays, filled with the IDs of the other sentences. It works the same way as in search() response.  getSentenceDetails() response also contains an array of comments and a complimentary array of users. Each comment is linked to its author through the "user" field, which contains an ID of a user, from the "users" array.
 ~~~
         "sentence" : 
 			{ 
