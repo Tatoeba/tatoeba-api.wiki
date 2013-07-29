@@ -204,3 +204,4 @@ Requests the content of the wall.
 * Sentence (s) not found
 * Incorrect method version
 * Incorrect language
+* Pagination error (page doesn't exist?)
