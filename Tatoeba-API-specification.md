@@ -1,7 +1,7 @@
 ## Preface
 Tatoeba API uses JSON-RPC 2.0 as a protocol.
 
-### API versioning
+### API and protocol versioning
 Each request and response must contain a version field:
 `... , "params":{"ver":1, ...},...`
 Versioning methods and responses is there to provide a greater flexibility. Each time the argument list of a method is modified, the version of the method has to be increased by one. The server must be aware of all the previous versions and must be able to execute the older versions of the methods in order to maintain the backward compatibility with the outdated clients. The version of response returned by the server has to match the version of the request sent by the client. 
