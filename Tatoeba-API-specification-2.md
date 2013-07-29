@@ -201,7 +201,61 @@ Requests the content of the wall.
 ~~~
 
 ### fetchWall() response
-
+~~~
+"users": [
+		{"name": "Jack", "id": 1},
+		{"name": "Ivo", "id": 2},
+		{"name": "Sander", "id": 3}		
+	],
+	
+"wallPost" : [
+	{
+		"id" : 00001, 						// the wall post ID in the DB
+		"user" : 1, 						// the user who left the comment
+		"date" : "2011-12-21 15:06:21",     // the date of the wall post
+		"text" : "So how is the work on the API going?",
+		"replies" : [242342, 242343]
+	},
+	{
+		"id" : 242342,
+		"user" : 2, 
+		"date" : "2011-12-21 15:06:21", 
+		"text" : "Well, I do what I can.",
+	},
+	{
+		"id" : 242343,
+		"user" : 3, 
+		"date" : "2011-12-21 15:06:21", 
+		"text" : "Trying to allocate enough time to start.",
+	},
+	{
+		"id" : 00002,
+		"user" : 1, 
+		"date" : "2011-12-21 15:06:21", 
+		"text" : "Alright, trying to optimize the posts and maybe even comments and other stuff",
+		"replies" : [7776]
+	},
+	{
+		"id" : 7776,
+		"user" : 2, 
+		"date" : "2011-12-21 15:06:21", 
+		"text" : "Okay, what is it all about?",
+	},	
+	{
+		"id" : 00003,
+		"user" : 3, 
+		"date" : "2011-12-21 15:06:21", 
+		"text" : "Meh",
+		"replies" : [7778]		
+	},
+	{
+		"id" : 7778,
+		"user" : 2, 
+		"date" : "2011-12-21 15:06:21", 
+		"text" : "Hello, my name is :)",
+	}
+]
+~~~
 **TODO:** On hold as the protocol optimisation  is being discussed.
 
 ## Error codes and messages.
