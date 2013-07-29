@@ -81,8 +81,8 @@ Returns the search results. The key part of the response consists of the array w
 		"text" : "Ik heb honger.",   // the first sentence in the results
 		"lang" : "nld",              // source language, corresponds to the "from" in request.
 		"id" : 123                   // the DB id of the sentence
-		"direct": [234,235],         // array of pointers (by id) to the direct translations 
-		"indirect" : [678, 789]      // array of pointers (by id) to the indirect translations
+		"direct": [234,235],         // int[]; array of pointers (by id) to the direct translations 
+		"indirect" : [678, 789]      // int[]; array of pointers (by id) to the indirect translations
 	},
 	
 	{
@@ -113,8 +113,8 @@ Returns the search results. The key part of the response consists of the array w
 		"text" : "Heeft u honger?",  // the second sentence in the results
 		"lang" : "nld",
 		"id" : 223
-		"direct": [568],             // array of pointers (by id) to the direct translations 
-		"indirect" : [998]           // array of pointers (by id) to the indirect translations 
+		"direct": [568],             // int[]; array of pointers (by id) to the direct translations 
+		"indirect" : [998]           // int[]; array of pointers (by id) to the indirect translations 
 	},
 	
 	{
@@ -141,54 +141,56 @@ Requests details of one sentence, specified by its ID.
 
 ### getSentenceDetails() response
 ~~~
-        "sentence" : {
-			"text" : "Ik heb honger.", // the first sentence in the results
-			"lang" : "nld",            // source language, corresponds to the "from" in request.
-			"id" : 123                 // the DB id of the sentence
-            "direct": [ 			   // the direct translations of the sentence
-                {
-					"text" : "I am hungry.", 
-					"lang" : "eng", 
-					"id" : 234 
-                },
-                {
-                    "text" : "I have hunger",
-                    "lang" : "eng",
-                    "id" : 235
-                }  
-            ],
-            "indirect" : [ 			   // the indirect translations of the sentence (if requested)
-                { 
-                    "text" : "I am hungry",
-                    "lang": "eng",
-                    "id" : 134
-                }  
-            ]
-        },
+        "sentence" : 
+			{ 
+				"text" : "Ik heb honger.", // the first sentence in the results
+				"lang" : "nld",            // source language, corresponds to the "from" in request.
+				"id" : 123                 // the DB id of the sentence
+				"direct": [985, 781], 	   // int[]; array of pointers (by id) to the direct translations 
+				"indirect" : [278] 		   // int[]; array of pointers (by id) to the indirect translations (if requested)
+			},   
+			{ 
+				"text" : "I am hungry.",   // the 1st direct translation 
+				"lang" : "eng", 
+				"id" : 985 
+			}, 
+			{ 
+				"text" : "I have hunger",  // the 2nd direct translation 
+				"lang" : "eng", 
+				"id" : 781
+			}, 
+			{ 
+				"text" : "I am hungry",    // the 1st indirect translation
+				"lang": "eng",
+				"id" : 278
+			}  
+            
+		"users": [
+			{"name": "Jack", "id": 1},
+			{"name": "Ivo", "id": 2},
+		],
+        
         "comments" : [
             {
                 "id" : 134, 					// the comment id in the DB
-                "username" : "Peter", 			// the user who left the comment
+                "user" : 1, 					// the id of the user who left the comment
                 "date" : "2011-12-20 13:01:43", // the date of the comment
                 "text" : "Yeah. Indeed!"		// the text of the comment
-            }
-            ,
+            },            
             {
                 "id" : 455,
-                "username" : "Jack",
+                "user" : 1,
                 "date" : "2011-12-21 15:02:21",
                 "text" : "Let us review it once again."
-            }
-            ,
+            },            
             {
                 "id" : 457,
-                "username" : "Sander",
+                "user" : 2,
                 "date" : "2011-12-21 15:03:01",
                 "text" : "The topic is closed."
             }
         ],
-        "ver" : 1   // int; version of the method.
-		
+        "ver" : 1   // int; version of the method.		
 ~~~
 
 ### fetchWall() request
