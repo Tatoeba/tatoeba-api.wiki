@@ -7,7 +7,9 @@
     Aug, 26th    |  API on the server          |   The initial server-side implementation of the API.
     Aug, 26th    |  API on the client          |   The initial client-side implementation of the API.
     Oct, 6th     |  The first release          |   The initial stable version to be prepared to go live.
-
+  
+  
+----
 ### Tatoeba Product Backlog
 * Caching mechanism
 * Pre-fetching/pre-caching mechanism
