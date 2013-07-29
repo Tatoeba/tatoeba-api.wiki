@@ -197,7 +197,7 @@ Requests the content of the wall.
 
 ### fetchWall() response
 
-**TODO:** Think about optimizing the response format.
+**TODO:** On hold as the protocol optimisation  is being discussed.
 
 ## Error codes and messages.
 **TODO:** Add the error codes and messages. Consider these for starters:
