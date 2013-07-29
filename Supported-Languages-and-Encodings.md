@@ -1,3 +1,3 @@
-## Supported UI langauges
+### Supported UI langauges
 
-## Supported Sentence languages
+### Supported Sentence languages
