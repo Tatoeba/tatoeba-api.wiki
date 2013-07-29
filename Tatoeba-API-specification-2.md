@@ -71,51 +71,50 @@ Performs the search of the given key words in the Tatoeba DB.
 
 ### search() response
 Returns the search results. The key part of the response consists of the array with sentences. 
-* Each top-level object contains the "text" field with a sentence, that satisfied the search criteria. 
-* Each top-level object might have the "direct" array, filled with the translations of the sentence to the destination language. If no translations were found for the sentence, the "direct" field is left uninitialized.
-* Each top-level object might have the "indirect" array, filled with the indirect translations of the sentence to the destination language. If no indirect translations were found for the sentence or the indirect translations were disabled, the "indirect" field is left uninitialized.
-
+* Each object contains the "text" field with a sentence, that satisfied the search criteria. 
+* Each object might have the "direct" array, filled with the IDs of (pointers to) the other sentences, which act as the direct translations for the given one. If no translations were found for the sentence, the "direct" field is left uninitialized.
+* Each object might have the "indirect" array, filled with the IDs of (pointers to) the other sentences, which act as the indirect translations for the given one. If no indirect translations were found/requested for the sentence, the "indirect" field is left uninitialized.
 ~~~
-"ver" : 1,
+"ver" : 2,
 "sentences" : [
 	{
-		"text" : "Ik heb honger.", // the first sentence in the results
-		"lang" : "nld", // source language, corresponds to the "from" in request.
-		"id" : 123 // the DB id of the sentence
-		"direct": [234,235],
-		"indirect" : [678, 789]
+		"text" : "Ik heb honger.",   // the first sentence in the results
+		"lang" : "nld",              // source language, corresponds to the "from" in request.
+		"id" : 123                   // the DB id of the sentence
+		"direct": [234,235],         // array of pointers (by id) to the direct translations 
+		"indirect" : [678, 789]      // array of pointers (by id) to the indirect translations
 	},
 	
 	{
-		"text" : "I am hungry.", // the first direct translation
-		"lang" : "eng", // destination language, corresponds to the "to" in request
-		"id" : 234 // int; the sentence ID in the database
+		"text" : "I am hungry.",     // the first direct translation
+		"lang" : "eng",              // destination language, corresponds to the "to" in request
+		"id" : 234                   // int; the sentence ID in the database
 	},
 	
 	{
-		"text" : "I have hunger.", // the second direct translation
+		"text" : "I have hunger.",   // the second direct translation
 		"lang" : "eng",
 		"id" : 235
 	},
 	
 	{ 
-		"text" : "I want to eat.", // the first indirect translation
+		"text" : "I want to eat.",   // the first indirect translation
 		"lang": "eng",
 		"id" : 678
 	},
 	
 	{
-		"text" : "I am starving.", // the second indirect translation
+		"text" : "I am starving.",   // the second indirect translation
 		"lang" : "eng",
 		"id" : 789
 	},
 	
 	{
-		"text" : "Heeft u honger?", // the second sentence in the results
+		"text" : "Heeft u honger?",  // the second sentence in the results
 		"lang" : "nld",
 		"id" : 223
-		"direct": [568],
-		"indirect" : [998]
+		"direct": [568],             // array of pointers (by id) to the direct translations 
+		"indirect" : [998]           // array of pointers (by id) to the indirect translations 
 	},
 	
 	{
