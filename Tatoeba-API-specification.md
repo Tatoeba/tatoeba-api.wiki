@@ -200,7 +200,7 @@ Requests the content of the wall.
 **TODO:** Think about optimizing the response format.
 
 ## Error codes and messages.
-**TODO:** Add the error codes and messages. Consider these 3 for starters:
+**TODO:** Add the error codes and messages. Consider these for starters:
 * Sentence (s) not found
 * Incorrect method version
 * Incorrect language
