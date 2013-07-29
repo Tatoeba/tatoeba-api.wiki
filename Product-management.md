@@ -13,4 +13,4 @@
 ### Tatoeba Product Backlog
 * Caching mechanism
 * Pre-fetching/pre-caching mechanism
-* 
+* Data source switching: the app should be able to consume both the local DB and the remote DB. **NB!** Consider this when designing the architecture!
