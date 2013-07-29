@@ -12,7 +12,7 @@ Versioning methods and responses is there to provide a greater flexibility. Each
 Whenever a processed query generates a long list of results, not all the results are sent back to the client. The client has to specify a page of results to be returned. If no page is specified, the first page (number 0) is returned. **TODO:** How do we define the length of a page? For now we could probably just hardcode it on the server as, say, 15 or 20. The server won't keep any client session data, right? :P
 
 ### Language codes
-The language encoding is ISO 639-3, which is 3 lowercase ASCII letters. Language encodings are used for two purposes: the language of the UI and the language of each and every sentence. The list is long so it was put in a separate page, but here is a sample:
+The language encoding is [ISO 639-3](http://en.wikipedia.org/wiki/ISO_639-3), which is 3 lowercase ASCII letters. Language encodings are used for two purposes: the language of the UI and the language of each and every sentence. The list is long so it was put in a separate page, but here is a sample:
 * "ara" => "Arabic
 * "eng" => "English"
 * "jpn" => "Japanese"
