@@ -13,7 +13,7 @@ Whenever a processed query generates a long list of results, not all the results
 **TODO:** What particular codes are used to represent the languages? Could anyone fill this section in, please?
 
 ### Examples in this document
-A whole JSON-RPC 2.0 Request object.
+A whole JSON-RPC 2.0 Request object (a packet, a message).
 ~~~
 {  
     "jsonrpc" : "2.0",  
