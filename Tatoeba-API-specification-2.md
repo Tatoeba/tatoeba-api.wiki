@@ -281,22 +281,26 @@ Hence:
 The proposed range of the error codes for the Tatoeba project is -1000..-5000.
 For the details on error representation see "5.1 Error object" at [JSON-RPC 2.0 Specification](http://www.jsonrpc.org/specification).
 
-### Sentence(s) not found
+### Sentencs not found
+The sentence with the given ID could not be found.
 ~~~
 "code": -1010, 
-"message": "Sentence(s) not found"
+"message": "Sentence not found"
 ~~~
 ### Incorrect method version
+The method of the provided version was not found.
 ~~~
 "code": -1020, 
 "message": "Incorrect method version"
 ~~~
 ### Incorrect language
+The provided language code was not recognized.
 ~~~
 "code": -1030, 
 "message": "Incorrect language"
 ~~~
 ### Pagination error (page doesn't exist)
+The page with the given number cannot be found/generated.
 ~~~
 "code": -1040, 
 "message": "The requested page does not exist."
