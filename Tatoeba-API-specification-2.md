@@ -258,11 +258,47 @@ fetchWall() response contains an array of user names with the corresponding IDs 
 	}
 ]
 ~~~
-**TODO:** On hold as the protocol optimisation  is being discussed.
+
 
 ## Error codes and messages.
+A typical error packet in terms of JSON-RPC looks like this:
+~~~
+{ 
+   "jsonrpc": "2.0", 
+   "error": {"code": -32601, 
+             "message": "Method not found"
+             }, 
+   "id": "1"
+}
+~~~
+The fields "jsonrpc", "error" and "id" are considered to be the "header". For the sake of simplicity the following error packet descriptions will only contain the content of the "error" field.
+
+Hence:
+~~~
+"code": -32601, 
+"message": "Method not found"
+~~~
+The proposed range of the error codes for the Tatoeba project is -1000..-5000.
+For the details on error representation see "5.1 Error object" at [JSON-RPC 2.0 Specification](http://www.jsonrpc.org/specification).
+
 **TODO:** Add the error codes and messages. Consider these for starters:
-* Sentence (s) not found
-* Incorrect method version
-* Incorrect language
-* Pagination error (page doesn't exist?)
+### Sentence(s) not found
+~~~
+"code": -1010, 
+"message": "Sentence(s) not found"
+~~~
+### Incorrect method version
+~~~
+"code": -1020, 
+"message": "Incorrect method version"
+~~~
+### Incorrect language
+~~~
+"code": -1030, 
+"message": "Incorrect language"
+~~~
+### Pagination error (page doesn't exist)
+~~~
+"code": -1040, 
+"message": "The requested page does not exist."
+~~~
