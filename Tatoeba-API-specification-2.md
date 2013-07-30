@@ -174,7 +174,7 @@ getSentenceDetails() response contains an array of sentences, each of which may 
 			}  
             
 		"users": [
-			{"name": "Jack", "id": 1}, // User ID from the DB
+			{"name": "Jack", "id": 1},         // User ID from the DB
 			{"name": "Ivo", "id": 2},
 		],
         
@@ -212,7 +212,7 @@ Requests the content of the wall.
 fetchWall() response contains an array of user names with the corresponding IDs and an array of the wall posts. The posts can be linked to each other by populating the "replies" array with the IDs of the other posts.
 ~~~
 "users": [
-		{"name": "Jack", "id": 1}, // User ID from the DB
+		{"name": "Jack", "id": 1},          // User ID from the DB
 		{"name": "Ivo", "id": 2},
 		{"name": "Sander", "id": 3}		
 	],
