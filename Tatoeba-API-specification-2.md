@@ -173,9 +173,9 @@ getSentenceDetails() response contains an array of sentences, each of which may 
 				"id" : 278
 			}  
             
-		"users": [
-			{"name": "Jack", "id": 1},         // User ID comes from the DB
-			{"name": "Ivo", "id": 2},
+		"users": [ // User ID comes from the DB
+			{"name": "Jack", "id": 1, "img":"http://www.tatoeba.org/img/profiles_36/001.png"},         
+			{"name": "Ivo", "id": 2, "img":"http://www.tatoeba.org/img/profiles_36/002.png"},
 		],
         
         "comments" : [
@@ -211,10 +211,10 @@ Requests the content of the wall.
 ### fetchWall() response
 fetchWall() response contains an array of user names with the corresponding IDs and an array of the wall posts. The posts can be linked to each other by populating the "replies" array with the IDs of the other posts.
 ~~~
-"users": [
-		{"name": "Jack", "id": 1},          // User ID comes from the DB
-		{"name": "Ivo", "id": 2},
-		{"name": "Sander", "id": 3}		
+"users": [       // User ID comes from the DB
+		{"name": "Jack", "id": 1, "img":"http://www.tatoeba.org/img/profiles_36/001.png"},          
+		{"name": "Ivo", "id": 2, "img":"http://www.tatoeba.org/img/profiles_36/002.png"},
+		{"name": "Sander", "id": 3, "img":"http://www.tatoeba.org/img/profiles_36/003.png"}		
 	],
 	
 "wallPost" : [
