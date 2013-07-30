@@ -296,9 +296,11 @@ The sentence with the given ID could not be found.
 ~~~
 ### Incorrect method version
 The method of the provided version was not found.
+The field "incorrect_ver" reflects the wrong version, requested by user.
 ~~~
 "code": -1020, 
-"message": "Incorrect method version"
+"message": "Incorrect method version",
+"incorrect_ver": 914
 ~~~
 ### Incorrect language
 The provided language code was not recognized.
