@@ -59,7 +59,7 @@ The "id" field in the examples further in this document has a local scope and sh
 	...
 ]
 ~~~
-Here there "id" identifies each individual sentence object and matches the "id" field in the DB.
+Here "id" identifies each individual sentence object and matches the "id" field in the DB.
 
 ## API reference
 
