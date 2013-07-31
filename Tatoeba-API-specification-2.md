@@ -273,8 +273,8 @@ A typical error packet in terms of JSON-RPC looks like this:
 { 
    "jsonrpc": "2.0", 
    "error": {
-   	"code": -32601, 
-   	"message": "Method not found"
+   		"code": -32601, 
+   		"message": "Method not found"
    }, 
    "id": "1"
 }
