@@ -65,7 +65,7 @@ Performs the search of the given key words in the Tatoeba DB.
         "query": "honger",     // string; A string to be used as a search query by the server. 
         "from" : "nld",        // string; the language of the query string, "eng" by default. 
         "to" : "eng",          // string; the language to translate results to, "eng" by default.
-        "paginate" : 15,       // int; number of the page to display, 0 by default. [1]
+        "items" : [0,15],      // int[]; The range of results to be returned. 
         "indirect" : true,     // boolean; should the indirect translations be displayed or not?[2]
         "ver" : 1              // int; version of the method.
 ~~~
@@ -80,6 +80,8 @@ Returns the search results. The key part of the response consists of the array w
 
 ~~~
 "ver" : 1,
+"items" : [0,15],      // int[]; The range of results being returned. 
+"total" : 1597,        // int; total number of results    
 "sentences" : [
 	{
 		"text" : "Ik heb honger.", // the first sentence in the results
