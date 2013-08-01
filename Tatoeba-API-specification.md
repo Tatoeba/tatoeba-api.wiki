@@ -153,16 +153,14 @@ comments = 0x04; // should the comments be downloaded or not
 // Examples:
 
 int options; 
-options = 0x0;               // no translation
-options = direct;            // direct translations only
-options = indirect;          // indirect translations only
-options = direct | indirect; // both direct and indirect translations
-options = direct | comments; // direct translations and comments
+options = 0x0;                            // no translation
+options = direct;                         // direct translations only
+options = indirect;                       // indirect translations only
+options = direct | indirect;              // both direct and indirect translations
+options = direct | comments;              // direct translations and comments
+options = direct | indirect | comments;   // everything
 ~~~
-
-
-
-
+  
 ### getSentenceDetails() response
 ~~~
         "sentence" : {
