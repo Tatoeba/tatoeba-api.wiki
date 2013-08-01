@@ -145,17 +145,22 @@ Requests details of one sentence, specified by its ID.
 
 The "options" field contains an integer, used as a bit array of flags. The following flags are supported:
 ~~~
-direct = 0x01; 
-indirect = 0x02;
+direct = 0x01;   // should the direct results be returned or not
+indirect = 0x02; // should the indirect results be returned or not
+comments = 0x04; // should the comments be downloaded or not
 
-// Hence here are 4 possible option sets:
+/////////////////////////
+// Examples:
+
 int options; 
-options = 0x0; // no translation
-options = direct; //  direct only
-options = indirect; // indirect only
-options = direct | indirect; // both direct and indirect
-
+options = 0x0;               // no translation
+options = direct;            // direct translations only
+options = indirect;          // indirect translations only
+options = direct | indirect; // both direct and indirect translations
+options = direct | comments; // direct translations and comments
 ~~~
+
+
 
 
 ### getSentenceDetails() response
