@@ -139,9 +139,24 @@ Returns the search results. The key part of the response consists of the array w
 Requests details of one sentence, specified by its ID.
 ~~~
         "id": 8341          // int; the ID of the sentence to be looked up
-        "indirect" : true,  // boolean; should the indirect translations be included?
+        "options" : 0x1 | 0x2 // integer; array of bit flags to configure the result.
         "ver" : 1           // int; version of the request
 ~~~
+
+The "options" field contains an integer, used as a bit array of flags. The following flags are supported:
+~~~
+direct = 0x01; 
+indirect = 0x02;
+
+// Hence here are 4 possible option sets:
+int options; 
+options = 0x0; // no translation
+options = direct; //  direct only
+options = indirect; // indirect only
+options = direct | indirect; // both direct and indirect
+
+~~~
+
 
 ### getSentenceDetails() response
 ~~~
