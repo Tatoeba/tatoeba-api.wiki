@@ -147,7 +147,9 @@ The "options" field contains an integer, used as a bit array of flags. The follo
 ~~~
 direct = 0x01;   // should the direct results be returned or not
 indirect = 0x02; // should the indirect results be returned or not
-comments = 0x04; // should the comments be downloaded or not
+
+comments = 0x04; // should the comments be downloaded or not. 
+                 // will also add "users" to the response, as they are needed for the comments.
 
 /////////////////////////
 // Examples:
