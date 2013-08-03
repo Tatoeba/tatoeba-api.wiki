@@ -1,5 +1,3 @@
-####_This page contains experimental optimized Tatoeba API/protocol specification._
-----
 ## Preface
 Tatoeba API uses JSON-RPC 2.0 as a protocol.
 
@@ -289,7 +287,7 @@ Hence:
 The proposed range of the error codes for the Tatoeba project is -1000..-5000.
 For the details on error representation see "5.1 Error object" at [JSON-RPC 2.0 Specification](http://www.jsonrpc.org/specification).
 
-### Sentencs not found
+### Sentence not found
 The sentence with the given ID could not be found.
 ~~~
 "code": -1010, 
