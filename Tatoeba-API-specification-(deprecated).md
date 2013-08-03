@@ -2,7 +2,7 @@
 ****
 **** 
 # This page is outdated and is going to be deleted soon!
-Please read [this page](https://github.com/trang/tatoeba-api/wiki/Tatoeba-API-specification-2) instead.
+Please read [this page](https://github.com/trang/tatoeba-api/wiki/Tatoeba-API-specification) instead.
 ****
 ****
 ****
