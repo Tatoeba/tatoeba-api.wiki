@@ -1,3 +1,12 @@
+****
+****
+**** 
+# This page is outdated and is going to be deleted soon!
+****
+****
+****
+
+
 ## Preface
 Tatoeba API uses JSON-RPC 2.0 as a protocol.
 
