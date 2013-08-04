@@ -152,10 +152,17 @@ Returns the search results. The key part of the response consists of the array w
 ### getSentenceDetails() request
 Requests details of one sentence, specified by its ID.
 ~~~
-        "id": 8341          // int; the ID of the sentence to be looked up
-        "indirect" : true,  // boolean; should the indirect translations be included?
-        "ver" : 1           // int; version of the request
+        "id": 8341                    // int; the ID of the sentence to be looked up
+        "options" : 0x1 | 0x2 | 0x4,  // bit-flag int; should the indirect translations be included?
+        "ver" : 1                     // int; version of the request
 ~~~
+The following options are supported:
+~~~
+int direct = 0x1;    // include direct translations
+int indirect = 0x2;  // include indirect translations
+int comments = 0x4;  // include "comments" and "users"  
+~~~
+Include direct translations (0x1) is the default value if no "options" field was provided.
 
 ### getSentenceDetails() response
 getSentenceDetails() response contains an array of sentences, each of which may have the "direct" and "indirect" arrays, filled with the IDs of the other sentences. It works the same way as in search() response.  getSentenceDetails() response also contains an array of comments and a complimentary array of users. Each comment is linked to its author through the "user" field, which contains an ID of a user, from the "users" array.
