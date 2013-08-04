@@ -43,7 +43,7 @@ A whole JSON-RPC 2.0 Request object (a packet, a message).
         "from" : "nld",  
         "to" : "eng",  
         "paginate" : 15,  
-        "indirect" : true,  
+        "options" : 0x1|0x4,  
         "ver" : 1  
     }  
 }
@@ -56,7 +56,7 @@ Hence:
         "from" : "nld",  
         "to" : "eng",  
         "paginate" : 15,  
-        "indirect" : true,  
+        "options" : 0x1|0x4,  
         "ver" : 1  
 ~~~
 ### The "id" field 
@@ -76,15 +76,21 @@ Here "id" identifies each individual sentence object and matches the "id" field 
 ### search() request
 Performs the search of the given key words in the Tatoeba DB.
 ~~~
-        "query": "honger",     // string; A string to be used as a search query by the server. 
-        "from" : "nld",        // string; the language of the query string, "eng" by default. 
-        "to" : "eng",          // string; the language to translate results to, "eng" by default.
-        "items" : [0,15],      // [int, int]; Range of the results to display [1].
-        "indirect" : true,     // boolean; should the indirect translations be displayed or not?[2]
-        "ver" : 1              // int; version of the method.
+        "query": "honger",       // string; A string to be used as a search query by the server. 
+        "from" : "nld",          // string; the language of the query string, "eng" by default. 
+        "to" : "eng",            // string; the language to translate results to, "eng" by default.
+        "items" : [0,15],        // [int, int]; Range of the results to display [1].
+        "options" : 0x1|0x2|0x4, // bit-flag int; [2]
+        "ver" : 1                // int; version of the method.
 ~~~
 [1] - See ["Pagination"](http://github.com/trang/tatoeba-api/wiki/Tatoeba-API-specification#pagination).  
-[2] - **TODO:** add a reference to a page, where the indirect translations are explained.
+[2] - The following options are supported:
+~~~
+int direct = 0x1;    // include direct translations
+int indirect = 0x2;  // include indirect translations
+int comments = 0x4;  // include "comments" and "users"  
+~~~
+Include direct translations (0x1) is the default value if no "options" field was provided.
 
 ### search() response
 Returns the search results. The key part of the response consists of the array with sentences. 
