@@ -2,7 +2,7 @@
 
  Date           | Objective                    |  Comments
  -------------- | ---------------------------- | ----- 
-    Aug, 4th    |  Finalise the API spec       |   
+    Aug, 9th    |  Finalize the API spec       |   
     Aug, 26th    |  API on the server          |   The initial server-side implementation of the API.
     Sep, 8th     |  Basic search               |   Normal, character-wise search.
     Oct, 6th     |  The first release          |   The API should be fully functional according to the specification
