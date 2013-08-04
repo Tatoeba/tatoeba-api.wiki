@@ -153,7 +153,7 @@ Returns the search results. The key part of the response consists of the array w
 Requests details of one sentence, specified by its ID.
 ~~~
         "id": 8341                    // int; the ID of the sentence to be looked up
-        "options" : 0x1 | 0x2 | 0x4,  // bit-flag int; should the indirect translations be included?
+        "options" : 0x1 | 0x2 | 0x4,  // bit-flag int; see the next block for available options.
         "ver" : 1                     // int; version of the request
 ~~~
 The following options are supported:
