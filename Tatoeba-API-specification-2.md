@@ -15,10 +15,7 @@ The range is specified by providing the _startIndex_ and _count_:`"items" : [sta
 "items" : [30, 10]; // this corresponds to the results 30-39.
 "items" : [25, 3];  // this corresponds to the results 25, 26 and 27.
 ~~~
-Client is solely responsible for implementing the pagination logic, the server only knows how to provide the 
-
-**TODO:** Add/edit the error message/code for this case.
-
+Client is solely responsible for implementing the pagination logic, the server only knows how to provide a specified range of results.
 
 
 ### Language codes
@@ -333,9 +330,11 @@ The provided language code was not recognized.
 "code": -1030, 
 "message": "Incorrect language"
 ~~~
-### Pagination error (page doesn't exist)
-The page with the given number cannot be found/generated.
+### Results range error
+Two possible reasons for this error:
+1. No results range has been specified (See ["pagination"](http://github.com/trang/tatoeba-api/wiki/Tatoeba-API-specification#pagination).) 
+2. Invalid range has been specified.
 ~~~
 "code": -1040, 
-"message": "The requested page does not exist."
+"message": "No range or wrong range was requested."
 ~~~
