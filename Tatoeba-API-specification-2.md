@@ -7,7 +7,19 @@ Each request and response must contain a version field:
 Versioning methods and responses is there to provide a greater flexibility. Each time the argument list of a method is modified, the version of the method has to be increased by one. The server must be aware of all the previous versions and must be able to execute the older versions of the methods in order to maintain the backward compatibility with the outdated clients. The version of response returned by the server has to match the version of the request sent by the client. 
 
 ### Pagination
-Whenever a processed query generates a long list of results, not all the results are sent back to the client. The client has to specify a page of results to be returned. If no page is specified, the first page (number 0) is returned. **TODO:** How do we define the length of a page? For now we could probably just hardcode it on the server as, say, 15 or 20. The server won't keep any client session data, right? :P
+Whenever a processed query generates a long list of results, not all the results are sent back to the client. The client has to specify the required range of the results. If no range is specified, an error is returned.
+
+The range is specified by providing the _startIndex_ and _count_:`"items" : [startIndex, count];`, including the item with the _startIndex_.
+~~~
+"items" : [0, 1];   // this corresponds to the first 2 items of the search results.
+"items" : [30, 10]; // this corresponds to the results 30-39.
+"items" : [25, 3];  // this corresponds to the results 25, 26 and 27.
+~~~
+
+
+**TODO:** Add/edit the error message/code for this case.
+
+
 
 ### Language codes
 The language encoding is [ISO 639-3](http://en.wikipedia.org/wiki/ISO_639-3), which is 3 lowercase ASCII letters. Language encodings are used for two purposes: the language of the UI and the language of each and every sentence. The list is long so it was put in a separate page, but here is a sample:
