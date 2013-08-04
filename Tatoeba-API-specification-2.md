@@ -15,7 +15,7 @@ The range is specified by providing the _startIndex_ and _count_:`"items" : [sta
 "items" : [30, 10]; // this corresponds to the results 30-39.
 "items" : [25, 3];  // this corresponds to the results 25, 26 and 27.
 ~~~
-
+Client is solely responsible for implementing the pagination logic, the server only knows how to provide the 
 
 **TODO:** Add/edit the error message/code for this case.
 
@@ -79,7 +79,7 @@ Performs the search of the given key words in the Tatoeba DB.
         "query": "honger",     // string; A string to be used as a search query by the server. 
         "from" : "nld",        // string; the language of the query string, "eng" by default. 
         "to" : "eng",          // string; the language to translate results to, "eng" by default.
-        "paginate" : 15,       // int; number of the page to display, 0 by default. [1]
+        "items" : [0,15],      // [int, int]; Range of the results to display [1].
         "indirect" : true,     // boolean; should the indirect translations be displayed or not?[2]
         "ver" : 1              // int; version of the method.
 ~~~
@@ -93,6 +93,7 @@ Returns the search results. The key part of the response consists of the array w
 * Each object might have the "indirect" array, filled with the IDs of (pointers to) the other sentences, which act as the indirect translations for the given one. If no indirect translations were found/requested for the sentence, the "indirect" field is left uninitialized.
 ~~~
 "ver" : 2,
+"total" : 214,   // total amount of sentences found .
 "sentences" : [
 	{
 		"text" : "Ik heb honger.",   // the first sentence in the results
