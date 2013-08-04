@@ -332,7 +332,7 @@ The provided language code was not recognized.
 ~~~
 ### Results range error
 Two possible reasons for this error:   
-1. No results range has been specified (See ["pagination"](http://github.com/trang/tatoeba-api/wiki/Tatoeba-API-specification-2#pagination)).   
+1. No results range has been specified (See ["pagination"](#pagination)).   
 2. Invalid range has been specified.   
 ~~~
 "code": -1040, 
