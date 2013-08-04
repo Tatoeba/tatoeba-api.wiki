@@ -9,7 +9,7 @@ Versioning methods and responses is there to provide a greater flexibility. Each
 ### Pagination
 Whenever a processed query generates a long list of results, not all the results are sent back to the client. The client has to specify the required range of the results. If no range is specified, an error is returned.
 
-The range is specified by providing the _startIndex_ and _count_:`"items" : [startIndex, count];`, including the item with the _startIndex_.
+The range is specified by providing the _startIndex_ and _count_:`"items" : [startIndex, count];`, the item with the _startIndex_ has to be included in the returned array.
 ~~~
 "items" : [0, 1];   // this corresponds to the first 2 items of the search results.
 "items" : [30, 10]; // this corresponds to the results 30-39.
