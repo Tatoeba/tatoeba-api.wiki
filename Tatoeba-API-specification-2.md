@@ -36,12 +36,12 @@ A whole JSON-RPC 2.0 Request object (a packet, a message).
     "id" : 123,  
     "method" : "search",   
     "params" : {  
-        "query" : "ik honger",  
-        "from" : "nld",  
-        "to" : "eng",  
-        "paginate" : 15,  
-        "options" : 0x1|0x4,  
-        "ver" : 1  
+		"query": "honger",       
+		"from" : "nld",          
+		"to" : "eng",            
+		"items" : [0,15],        
+		"options" : 0x1|0x4, 
+		"ver" : 1 
     }  
 }
 ~~~
@@ -49,12 +49,12 @@ Fields "jsonrpc", "id", "method", "params" and "result" are covered by [JSON-RPC
 
 Hence:
 ~~~
-        "query" : "ik honger",  
-        "from" : "nld",  
-        "to" : "eng",  
-        "paginate" : 15,  
-        "options" : 0x1|0x4,  
-        "ver" : 1  
+	"query": "honger",       
+	"from" : "nld",          
+	"to" : "eng",            
+	"items" : [0,15],        
+	"options" : 0x1|0x4, 
+	"ver" : 1 
 ~~~
 ### The "id" field 
 The "id" field in the examples further in this document has a local scope and should be parsed in the context of the other fields of an object.
@@ -338,3 +338,23 @@ Two possible reasons for this error:
 "code": -1040, 
 "message": "No range or wrong range was requested."
 ~~~
+
+## Optimization
+This section is meant for notes on optimization of the protocol.
+
+### Minification
+As JSON-RPC is based on JavaScript, the same technique of minifying could be applied to the messages, sent through Tatoeba API. Consider the following message:
+
+~~~
+	"query": "honger",       
+	"from" : "nld",          
+	"to" : "eng",            
+	"items" : [0,15],        
+	"options" : 0x1|0x4, 
+	"ver" : 1 
+~~~
+It could be minified down to this:
+~~~
+"q":"honger","f":"nld","t":"eng","i":[0,15],"o":0x1|0x4,"v":1
+~~~
+Currently it is suggested that each request and response should have two versions: full (human readable) and minified (optimized for sending). Probably both server and client should minify the messages before they are sent and de-minify them upon the receiving for the sake of simpler debugging.
