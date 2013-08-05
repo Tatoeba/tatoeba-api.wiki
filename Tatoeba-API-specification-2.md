@@ -343,8 +343,9 @@ Two possible reasons for this error:
 This section is meant for notes on optimization of the protocol.
 
 ### Minification
-As JSON-RPC is based on JavaScript, the same technique of minifying could be applied to the messages, sent through Tatoeba API. Consider the following message:
+As JSON-RPC is based on JavaScript, the regular JS technique of minifying could be applied to the messages, sent through Tatoeba API.  
 
+Consider the following message:
 ~~~
 	"query": "honger",       
 	"from" : "nld",          
@@ -352,9 +353,11 @@ As JSON-RPC is based on JavaScript, the same technique of minifying could be app
 	"items" : [0,15],        
 	"options" : 0x1|0x4, 
 	"ver" : 1 
-~~~
+~~~  
+
 It could be minified down to this:
 ~~~
 "q":"honger","f":"nld","t":"eng","i":[0,15],"o":0x1|0x4,"v":1
-~~~
-Currently it is suggested that each request and response should have two versions: full (human readable) and minified (optimized for sending). Probably both server and client should minify the messages before they are sent and de-minify them upon the receiving for the sake of simpler debugging.
+~~~    
+  
+Currently it is suggested that each request and response should have two versions: full (human readable) and minified (optimized for sending). Probably both server and client should minify the messages before they are sent and de-minify them upon the receiving for the sake of simpler debugging and better readability of the app/server code.
