@@ -68,6 +68,32 @@ The "id" field in the examples further in this document has a local scope and sh
 ~~~
 Here "id" identifies each individual sentence object and matches the "id" field in the DB.
 
+
+
+### Minification
+As JSON-RPC is based on JavaScript, the regular JS technique of minifying could be applied to the messages, sent through Tatoeba API.  
+
+Consider the following message:
+~~~
+	"query": "honger",       
+	"from" : "nld",          
+	"to" : "eng",            
+	"items" : [0,15],        
+	"options" : 0x1, 
+	"ver" : 1 
+~~~  
+
+It could be minified down to this:
+~~~
+"q":"honger","f":"nld","t":"eng","i":[0,15],"o":0x1,"v":1
+~~~    
+  
+Currently it is suggested that each request and response should have two versions: full (human readable) and minified (optimized for sending). Both server and client should minify the messages before they are sent and de-minify them upon the receiving for the sake of simpler debugging and better readability of the app/server code.
+
+There are two steps to take in order to minify a regular message: 1) use the short aliases for the fields; 2) remove all the unnecessary white-space characters.  
+
+However, the minified versions of the packets in this document still have the white-space characters for better readability.
+
 ## API reference
 
 ### search() request
@@ -88,6 +114,16 @@ int indirect = 0x2;  // include indirect translations
 int comments = 0x4;  // include "comments" and "users"  
 ~~~
 Include direct translations (0x1) is the default value if no "options" field was provided.
+
+#### Minified search() request
+~~~
+        "q": "honger",     // query
+        "f" : "nld",       // from
+        "t" : "eng",       // to
+        "i" : [0,15],      // items
+        "o" : 0x1|0x2|0x4, // options
+        "v" : 1            // ver
+~~~
 
 ### search() response
 Returns the search results. The key part of the response consists of the array with sentences. 
@@ -152,6 +188,29 @@ Returns the search results. The key part of the response consists of the array w
 ]
 ~~~
 
+#### Minified search() response
+~~~
+"v" : 2,      //ver
+"t" : 214,    // total
+"s" : [       //sentences
+	{
+		"t" : "Ik heb honger.",   // text
+		"l" : "nld",     // lang
+		"i" : 123        // id
+		"d": [234,235],  // direct
+		"i" : [678, 789] // indirect
+	},
+	
+	{
+		"t" : "I am hungry.",     // text
+		"l" : "eng",              // lang
+		"i" : 234                 // id
+	},
+	...
+]
+~~~
+
+
 ### getSentenceDetails() request
 Requests details of one sentence, specified by its ID.
 ~~~
@@ -167,10 +226,19 @@ int comments = 0x4;  // include "comments" and "users"
 ~~~
 Include direct translations (0x1) is the default value if no "options" field was provided.
 
+
+#### Minified getSentenceDetails() request
+
+~~~
+        "i": 8341               // id
+        "o" : 0x1 | 0x2 | 0x4,  // options
+        "v" : 1                 // ver
+~~~
+
 ### getSentenceDetails() response
 getSentenceDetails() response contains an array of sentences, each of which may have the "direct" and "indirect" arrays, filled with the IDs of the other sentences. It works the same way as in search() response.  getSentenceDetails() response also contains an array of comments and a complimentary array of users. Each comment is linked to its author through the "user" field, which contains an ID of a user, from the "users" array.
 ~~~
-        "sentence" : 
+        "sentence" : [
 			{ 
 				"text" : "Ik heb honger.", // the first sentence in the results
 				"lang" : "nld",            // source language, corresponds to the "from" in request.
@@ -193,7 +261,8 @@ getSentenceDetails() response contains an array of sentences, each of which may 
 				"lang": "eng",
 				"id" : 278
 			}  
-            
+         ],
+		 
 		"users": [ // User ID comes from the DB, "img" links to a userpic.
 			{"name": "Jack", "id": 1, "img":"http://www.tatoeba.org/img/profiles_36/001.png"},         
 			{"name": "Ivo", "id": 2, "img":"http://www.tatoeba.org/img/profiles_36/002.png"},
@@ -222,11 +291,56 @@ getSentenceDetails() response contains an array of sentences, each of which may 
         "ver" : 1   // int; version of the method.		
 ~~~
 
+
+#### Minified search() response 
+
+~~~
+        "s" : [   // sentence
+			{ 
+				"t" : "Ik heb honger.", // text
+				"l" : "nld",            // lang
+				"i" : 123               // id
+				"d": [985, 781], 	    // direct
+				"i" : [278] 		    // indirect
+			},   
+			{ 
+				"t" : "I am hungry.",   // text
+				"l" : "eng",            // lang
+				"i" : 985               // indirect
+			}
+		],
+            
+		"u": [ // users
+			{"n": "Jack", "i": 1, "im":"http://www.tatoeba.org/img/profiles_36/001.png"}, // name, id, img
+			{"n": "Ivo", "i": 2, "im":"http://www.tatoeba.org/img/profiles_36/002.png"},  // name, id, img
+		],
+        
+        "c" : [   //comments
+            {
+                "i" : 134, 					 // id
+                "u" : 1, 					 // user
+                "d" : "2011-12-20 13:01:43", // date
+                "t" : "Yeah. Indeed!"		 // text 
+            },            
+			...
+        ],
+        "v" : 1   // ver
+~~~
+
+
+
+
 ### fetchWall() request
 Requests the content of the wall.
 ~~~
-        "paginate" : 2, // int; number of the page to display, 0 by default. [1]
+        "items" : [0,25], // int; number of the page to display, 0 by default. [1]
         "ver" : 1       // int; version of the method.
+~~~
+
+#### Minified fetchWall() request 
+~~~
+        "i" : [0,25], // items
+        "v" : 1       // ver
 ~~~
 
 ### fetchWall() response
@@ -287,6 +401,32 @@ fetchWall() response contains an array of user names with the corresponding IDs 
 ]
 ~~~
 
+#### Minified fetchWall() response 
+~~~
+"u": [       // user
+		{"n": "Jack", "i": 1, "im":"http://www.tatoeba.org/img/profiles_36/001.png"}, // name, id, img          
+		{"n": "Ivo", "i": 2, "im":"http://www.tatoeba.org/img/profiles_36/002.png"},
+		{"n": "Sander", "i": 3, "im":"http://www.tatoeba.org/img/profiles_36/003.png"}		
+	],
+	
+"w" : [      // wallPost
+	{
+		"i" : 00001, 						           // id
+		"u" : 1, 						               // user
+		"d" : "2011-12-21 15:06:21",                   // date
+		"t" : "So how is the work on the API going?",  // text
+		"r" : [242342, 242343]                         // replies
+	},
+	{
+		"i" : 242342,                    // id
+		"u" : 2,                         // user
+		"d" : "2011-12-21 15:06:21",     // date
+		"t" : "Well, I do what I can.",  // text
+	},
+	...
+]
+~~~
+
 
 ## Error codes and messages.
 A typical error packet in terms of JSON-RPC looks like this:
@@ -341,23 +481,3 @@ Two possible reasons for this error:
 
 ## Optimization
 This section is meant for notes on optimization of the protocol.
-
-### Minification
-As JSON-RPC is based on JavaScript, the regular JS technique of minifying could be applied to the messages, sent through Tatoeba API.  
-
-Consider the following message:
-~~~
-	"query": "honger",       
-	"from" : "nld",          
-	"to" : "eng",            
-	"items" : [0,15],        
-	"options" : 0x1|0x4, 
-	"ver" : 1 
-~~~  
-
-It could be minified down to this:
-~~~
-"q":"honger","f":"nld","t":"eng","i":[0,15],"o":0x1|0x4,"v":1
-~~~    
-  
-Currently it is suggested that each request and response should have two versions: full (human readable) and minified (optimized for sending). Probably both server and client should minify the messages before they are sent and de-minify them upon the receiving for the sake of simpler debugging and better readability of the app/server code.
