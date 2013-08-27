@@ -285,7 +285,7 @@ getSentenceDetails() response contains an array of sentences, each of which may 
 ~~~
 
 
-#### Minified search() response 
+#### Minified getSentenceDetails() response 
 
 ~~~
         "s" : [   // sentence
@@ -293,30 +293,21 @@ getSentenceDetails() response contains an array of sentences, each of which may 
 				"t" : "Ik heb honger.", // text
 				"l" : "nld",            // lang
 				"i" : 123               // id
+				"u" : 453               //user
 				"d": [985, 781], 	    // direct
-				"i" : [278] 		    // indirect
-			},   
-			{ 
+ 				"i" : [278] 		    // indirect
+ 			},   
+ 			{ 
 				"t" : "I am hungry.",   // text
 				"l" : "eng",            // lang
-				"i" : 985               // indirect
-			}
-		],
+ 				"i" : 985               // indirect
+ 			}
+ 		],
             
 		"u": [ // users
 			{"n": "Jack", "i": 1, "im":"http://www.tatoeba.org/img/profiles_36/001.png"}, // name, id, img
 			{"n": "Ivo", "i": 2, "im":"http://www.tatoeba.org/img/profiles_36/002.png"},  // name, id, img
 		],
-        
-        "c" : [   //comments
-            {
-                "i" : 134, 					 // id
-                "u" : 1, 					 // user
-                "d" : "2011-12-20 13:01:43", // date
-                "t" : "Yeah. Indeed!"		 // text 
-            },            
-			...
-        ],
         "v" : 1   // ver
 ~~~
 
@@ -327,7 +318,7 @@ Requests details of one comment, specified by its ID.
         "ver" : 1                     // int; version of the request
 ~~~
 
-### getSentenceDetails() response
+### getCommentDetails() response
 
 ~~~
         "comments" : [
@@ -354,7 +345,16 @@ Requests details of one comment, specified by its ID.
 
 
 #### Minified getCommentDetails() response 
-
+~~~
+        "c" : [ 
+            {
+                "i" : 134, 		 // id
+                "u" : 1, 				 // user
+                "d" : "2011-12-20 13:01:43", // date
+                "t" : "Yeah. Indeed!"		 // text 
+            },            
+			...
+        ]
 ~~~
 
 ### fetchWall() request
