@@ -339,21 +339,24 @@ Requests details of one comment, specified by its ID.
 ~~~
         "comments" : [
             {
-                "id" : 134, 					// the comment id in the DB
-                "user" : 1, 					// the id of the user who left the comment
-                "create" : "2011-12-20 13:01:43", // the date of the comment
+                "id" : 134, 				// the comment id in the DB
+                "user" : 1, 			        // the id of the user who left the comment
+                "created" : "2011-12-20 13:01:43",      // date created
+                "modified" : "2011-12-20 13:01:43",     // date modified
                 "text" : "Yeah. Indeed!"		// the text of the comment
             },            
             {
                 "id" : 455,
                 "user" : 1,
-                "date" : "2011-12-21 15:02:21",
+                "created" : "2011-12-20 13:01:43",
+                "modified" : "2011-12-20 13:01:43",    
                 "text" : "Let us review it once again."
             },            
             {
                 "id" : 457,
                 "user" : 2,
-                "date" : "2011-12-21 15:03:01",
+                "created" : "2011-12-20 13:01:43",
+                "modified" : "2011-12-20 13:01:43",
                 "text" : "The topic is closed."
             }
         ]
@@ -366,7 +369,8 @@ Requests details of one comment, specified by its ID.
             {
                 "id" : 134, 		 // id
                 "u" : 1, 				 // user
-                "d" : "2011-12-20 13:01:43", // date
+                "c" : "2011-12-20 13:01:43", // created
+                "m" : "2011-12-20 13:01:43", // modified
                 "t" : "Yeah. Indeed!"		 // text 
             },            
 			...
