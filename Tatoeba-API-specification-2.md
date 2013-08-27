@@ -290,8 +290,8 @@ getSentenceDetails() response contains an array of sentences, each of which may 
          ],
 		 
 		"users": [ // User ID comes from the DB, "img" links to a userpic.
-			{"name": "Jack", "id": 1, "img":"http://www.tatoeba.org/img/profiles_36/001.png"},         
-			{"name": "Ivo", "id": 2, "img":"http://www.tatoeba.org/img/profiles_36/002.png"},
+			{"name": "Jack", "id": 1},   
+			{"name": "Ivo", "id": 2},
 		],
         "comments" : [
             {
@@ -339,8 +339,8 @@ getSentenceDetails() response contains an array of sentences, each of which may 
  		],
             
 		"u": [ // users
-			{"n": "Jack", "id": 1, "im":"http://www.tatoeba.org/img/profiles_36/001.png"}, // name, id, img
-			{"n": "Ivo", "id": 2, "im":"http://www.tatoeba.org/img/profiles_36/002.png"},  // name, id, img
+			{"n": "Jack", "id": 1 }, // name, id,
+			{"n": "Ivo", "id": 2 }
 		],
         "c" : [
                 "id" : 435,
@@ -361,7 +361,6 @@ Requests details of one comment, specified by its ID.
 ~~~
 
 ### getCommentDetails() response
-
 ~~~
         "comments" : [
             {
@@ -406,6 +405,35 @@ Requests details of one comment, specified by its ID.
 			...
         ]
 ~~~
+
+
+### getUserDetails() request
+Requests a user profile, specified by its ID.
+~~~
+        "id": 8341                    // int; the ID of the sentence to be looked up
+        "ver" : 1                     // int; version of the request
+~~~
+
+### getUserDetails() response
+~~~
+       
+~~~
+
+### minified getUserDetails() response
+~~~
+       
+~~~
+
+### getUsers() request
+~~~
+       
+~~~
+
+### getUsers() response
+~~~
+       
+~~~
+
 
 ### fetchWall() request
 Requests the content of the wall.
