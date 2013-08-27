@@ -111,7 +111,7 @@ Performs the search of the given key words in the Tatoeba DB.
 ~~~
 int direct = 0x1;    // include direct translations
 int indirect = 0x2;  // include indirect translations
-int comments = 0x4;  // include "comments" and "users"  
+int comments = 0x4;  // include comments
 ~~~
 Include direct translations (0x1) is the default value if no "options" field was provided.
 
@@ -137,6 +137,7 @@ Returns the search results. The key part of the response consists of the array w
 	{
 		"text" : "Ik heb honger.",   // the first sentence in the results
 		"lang" : "nld",              // source language, corresponds to the "from" in request.
+		"user" : 789                 // user id (the "owner" of the sentence)
 		"id" : 123                   // the DB id of the sentence
 		"direct": [234,235],         // int[]; array of pointers (by id) to the direct translations 
 		"indirect" : [678, 789]      // int[]; array of pointers (by id) to the indirect translations
@@ -145,24 +146,28 @@ Returns the search results. The key part of the response consists of the array w
 	{
 		"text" : "I am hungry.",     // the first direct translation
 		"lang" : "eng",              // destination language, corresponds to the "to" in request
+		"user" : 123
 		"id" : 234                   // int; the sentence ID in the database
 	},
 	
 	{
 		"text" : "I have hunger.",   // the second direct translation
 		"lang" : "eng",
+		"user" : 456
 		"id" : 235
 	},
 	
 	{ 
 		"text" : "I want to eat.",   // the first indirect translation
 		"lang": "eng",
+		"user" : 345
 		"id" : 678
 	},
 	
 	{
 		"text" : "I am starving.",   // the second indirect translation
 		"lang" : "eng",
+		"user" : 123
 		"id" : 789
 	},
 	
@@ -170,6 +175,7 @@ Returns the search results. The key part of the response consists of the array w
 		"text" : "Heeft u honger?",  // the second sentence in the results
 		"lang" : "nld",
 		"id" : 223
+		"user" : 567
 		"direct": [568],             // int[]; array of pointers (by id) to the direct translations 
 		"indirect" : [998]           // int[]; array of pointers (by id) to the indirect translations 
 	},
@@ -177,12 +183,14 @@ Returns the search results. The key part of the response consists of the array w
 	{
 		"text" : "Are you hungry?",
 		"lang" : "eng",
+		"user" : 987
 		"id" : 568
 	},
 	
 	{ 
 		"text" : "Do you want to eat?",
 		"lang": "eng",
+		"user" : 123
 		"id" : 998
 	}	
 ]
@@ -196,6 +204,7 @@ Returns the search results. The key part of the response consists of the array w
 	{
 		"t" : "Ik heb honger.",   // text
 		"l" : "nld",     // lang
+		"u" : 123        // user
 		"i" : 123        // id
 		"d": [234,235],  // direct
 		"i" : [678, 789] // indirect
@@ -222,7 +231,7 @@ The following options are supported:
 ~~~
 int direct = 0x1;    // include direct translations
 int indirect = 0x2;  // include indirect translations
-int comments = 0x4;  // include "comments" and "users"  
+int comments = 0x4;  // include comments
 ~~~
 Include direct translations (0x1) is the default value if no "options" field was provided.
 
@@ -242,23 +251,27 @@ getSentenceDetails() response contains an array of sentences, each of which may 
 			{ 
 				"text" : "Ik heb honger.", // the first sentence in the results
 				"lang" : "nld",            // source language, corresponds to the "from" in request.
+				"user" : 123
 				"id" : 123                 // the DB id of the sentence
 				"direct": [985, 781], 	   // int[]; array of pointers (by id) to the direct translations 
 				"indirect" : [278] 		   // int[]; array of pointers (by id) to the indirect translations (if requested)
 			},   
 			{ 
 				"text" : "I am hungry.",   // the 1st direct translation 
-				"lang" : "eng", 
+				"lang" : "eng",
+				"user" : 123
 				"id" : 985 
 			}, 
 			{ 
 				"text" : "I have hunger",  // the 2nd direct translation 
-				"lang" : "eng", 
+				"lang" : "eng",
+				"user" : 123
 				"id" : 781
 			}, 
 			{ 
 				"text" : "I am hungry",    // the 1st indirect translation
 				"lang": "eng",
+				"user" : 123
 				"id" : 278
 			}  
          ],
