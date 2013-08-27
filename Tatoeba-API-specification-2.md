@@ -137,8 +137,9 @@ Returns the search results. The key part of the response consists of the array w
 	{
 		"text" : "Ik heb honger.",   // the first sentence in the results
 		"lang" : "nld",              // source language, corresponds to the "from" in request.
-		"user" : 789                 // user id (the "owner" of the sentence)
-		"id" : 123                   // the DB id of the sentence
+		"audio" : 0,                 // has audio, 0 = no, 1 = yes
+		"user" : 789,                // user id (the "owner" of the sentence)
+		"id" : 123,                  // the DB id of the sentence
 		"direct": [234,235],         // int[]; array of pointers (by id) to the direct translations 
 		"indirect" : [678, 789]      // int[]; array of pointers (by id) to the indirect translations
 	},
@@ -146,36 +147,41 @@ Returns the search results. The key part of the response consists of the array w
 	{
 		"text" : "I am hungry.",     // the first direct translation
 		"lang" : "eng",              // destination language, corresponds to the "to" in request
-		"user" : 123
+		"audio" : 1
+		"user" : 123,
 		"id" : 234                   // int; the sentence ID in the database
 	},
 	
 	{
 		"text" : "I have hunger.",   // the second direct translation
 		"lang" : "eng",
-		"user" : 456
+		"audio" : 1,
+		"user" : 456,
 		"id" : 235
 	},
 	
 	{ 
 		"text" : "I want to eat.",   // the first indirect translation
 		"lang": "eng",
-		"user" : 345
+		"audio" : 1,
+		"user" : 345,
 		"id" : 678
 	},
 	
 	{
 		"text" : "I am starving.",   // the second indirect translation
 		"lang" : "eng",
-		"user" : 123
+		"audio" : 1,
+		"user" : 123,
 		"id" : 789
 	},
 	
 	{
 		"text" : "Heeft u honger?",  // the second sentence in the results
 		"lang" : "nld",
-		"id" : 223
-		"user" : 567
+		"audio" : 1,
+		"id" : 223,
+		"user" : 567,
 		"direct": [568],             // int[]; array of pointers (by id) to the direct translations 
 		"indirect" : [998]           // int[]; array of pointers (by id) to the indirect translations 
 	},
@@ -183,6 +189,7 @@ Returns the search results. The key part of the response consists of the array w
 	{
 		"text" : "Are you hungry?",
 		"lang" : "eng",
+		"audio" : 1,
 		"user" : 987
 		"id" : 568
 	},
@@ -190,6 +197,7 @@ Returns the search results. The key part of the response consists of the array w
 	{ 
 		"text" : "Do you want to eat?",
 		"lang": "eng",
+		"audio" : 1,
 		"user" : 123
 		"id" : 998
 	}	
@@ -204,6 +212,7 @@ Returns the search results. The key part of the response consists of the array w
 	{
 		"t" : "Ik heb honger.",   // text
 		"l" : "nld",     // lang
+		"a" : 1,         // has audio
 		"u" : 123        // user
 		"id" : 123        // id
 		"d": [234,235],  // direct
@@ -213,8 +222,9 @@ Returns the search results. The key part of the response consists of the array w
 	{
 		"t" : "I am hungry.",     // text
 		"l" : "eng",              // lang
-		"u" : 123        // user
-		"id" : 234                 // id
+		"a" : 1,                  // has audio 
+		"u" : 123                 // user
+		"id" : 234                // id
 	},
 	...
 ]
