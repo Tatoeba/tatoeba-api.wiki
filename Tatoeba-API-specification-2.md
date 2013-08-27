@@ -281,27 +281,6 @@ getSentenceDetails() response contains an array of sentences, each of which may 
 			{"name": "Jack", "id": 1, "img":"http://www.tatoeba.org/img/profiles_36/001.png"},         
 			{"name": "Ivo", "id": 2, "img":"http://www.tatoeba.org/img/profiles_36/002.png"},
 		],
-        
-        "comments" : [
-            {
-                "id" : 134, 					// the comment id in the DB
-                "user" : 1, 					// the id of the user who left the comment
-                "date" : "2011-12-20 13:01:43", // the date of the comment
-                "text" : "Yeah. Indeed!"		// the text of the comment
-            },            
-            {
-                "id" : 455,
-                "user" : 1,
-                "date" : "2011-12-21 15:02:21",
-                "text" : "Let us review it once again."
-            },            
-            {
-                "id" : 457,
-                "user" : 2,
-                "date" : "2011-12-21 15:03:01",
-                "text" : "The topic is closed."
-            }
-        ],
         "ver" : 1   // int; version of the method.		
 ~~~
 
@@ -341,8 +320,42 @@ getSentenceDetails() response contains an array of sentences, each of which may 
         "v" : 1   // ver
 ~~~
 
+### getCommentDetails() request
+Requests details of one comment, specified by its ID.
+~~~
+        "id": 8341                    // int; the ID of the sentence to be looked up
+        "ver" : 1                     // int; version of the request
+~~~
+
+### getSentenceDetails() response
+
+~~~
+        "comments" : [
+            {
+                "id" : 134, 					// the comment id in the DB
+                "user" : 1, 					// the id of the user who left the comment
+                "date" : "2011-12-20 13:01:43", // the date of the comment
+                "text" : "Yeah. Indeed!"		// the text of the comment
+            },            
+            {
+                "id" : 455,
+                "user" : 1,
+                "date" : "2011-12-21 15:02:21",
+                "text" : "Let us review it once again."
+            },            
+            {
+                "id" : 457,
+                "user" : 2,
+                "date" : "2011-12-21 15:03:01",
+                "text" : "The topic is closed."
+            }
+        ]
+~~~
 
 
+#### Minified getCommentDetails() response 
+
+~~~
 
 ### fetchWall() request
 Requests the content of the wall.
