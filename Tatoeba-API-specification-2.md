@@ -205,7 +205,7 @@ Returns the search results. The key part of the response consists of the array w
 		"t" : "Ik heb honger.",   // text
 		"l" : "nld",     // lang
 		"u" : 123        // user
-		"i" : 123        // id
+		"id" : 123        // id
 		"d": [234,235],  // direct
 		"i" : [678, 789] // indirect
 	},
@@ -214,7 +214,7 @@ Returns the search results. The key part of the response consists of the array w
 		"t" : "I am hungry.",     // text
 		"l" : "eng",              // lang
 		"u" : 123        // user
-		"i" : 234                 // id
+		"id" : 234                 // id
 	},
 	...
 ]
@@ -240,7 +240,7 @@ Include direct translations (0x1) is the default value if no "options" field was
 #### Minified getSentenceDetails() request
 
 ~~~
-        "i": 8341               // id
+        "id": 8341               // id
         "o" : 0x1 | 0x2 | 0x4,  // options
         "v" : 1                 // ver
 ~~~
@@ -253,6 +253,8 @@ getSentenceDetails() response contains an array of sentences, each of which may 
 				"text" : "Ik heb honger.", // the first sentence in the results
 				"lang" : "nld",            // source language, corresponds to the "from" in request.
 				"user" : 123
+				"created" : "2013-04-15 01:12:34",   // date created
+				"modified" : "2013-06-01 07:14:01",   // date modified
 				"id" : 123                 // the DB id of the sentence
 				"direct": [985, 781], 	   // int[]; array of pointers (by id) to the direct translations 
 				"indirect" : [278] 		   // int[]; array of pointers (by id) to the indirect translations (if requested)
@@ -260,19 +262,19 @@ getSentenceDetails() response contains an array of sentences, each of which may 
 			{ 
 				"text" : "I am hungry.",   // the 1st direct translation 
 				"lang" : "eng",
-				"user" : 123
+				"user" : 123,
 				"id" : 985 
 			}, 
 			{ 
 				"text" : "I have hunger",  // the 2nd direct translation 
 				"lang" : "eng",
-				"user" : 123
+				"user" : 123,
 				"id" : 781
 			}, 
 			{ 
 				"text" : "I am hungry",    // the 1st indirect translation
 				"lang": "eng",
-				"user" : 123
+				"user" : 123,
 				"id" : 278
 			}  
          ],
@@ -292,21 +294,25 @@ getSentenceDetails() response contains an array of sentences, each of which may 
 			{ 
 				"t" : "Ik heb honger.", // text
 				"l" : "nld",            // lang
-				"i" : 123               // id
-				"u" : 453               //user
+				"id" : 123,              // id
+				"c" : "2013-04-15 01:12:34",  // created
+				"m" : "2013-04-15 01:12:34",  // modified
+				"u" : 453,               //user
 				"d": [985, 781], 	    // direct
  				"i" : [278] 		    // indirect
  			},   
  			{ 
 				"t" : "I am hungry.",   // text
 				"l" : "eng",            // lang
+				"u" : 453,              // user
+				"id" : 453,             // id
  				"i" : 985               // indirect
  			}
  		],
             
 		"u": [ // users
-			{"n": "Jack", "i": 1, "im":"http://www.tatoeba.org/img/profiles_36/001.png"}, // name, id, img
-			{"n": "Ivo", "i": 2, "im":"http://www.tatoeba.org/img/profiles_36/002.png"},  // name, id, img
+			{"n": "Jack", "id": 1, "im":"http://www.tatoeba.org/img/profiles_36/001.png"}, // name, id, img
+			{"n": "Ivo", "id": 2, "im":"http://www.tatoeba.org/img/profiles_36/002.png"},  // name, id, img
 		],
         "v" : 1   // ver
 ~~~
@@ -325,7 +331,7 @@ Requests details of one comment, specified by its ID.
             {
                 "id" : 134, 					// the comment id in the DB
                 "user" : 1, 					// the id of the user who left the comment
-                "date" : "2011-12-20 13:01:43", // the date of the comment
+                "create" : "2011-12-20 13:01:43", // the date of the comment
                 "text" : "Yeah. Indeed!"		// the text of the comment
             },            
             {
@@ -348,7 +354,7 @@ Requests details of one comment, specified by its ID.
 ~~~
         "c" : [ 
             {
-                "i" : 134, 		 // id
+                "id" : 134, 		 // id
                 "u" : 1, 				 // user
                 "d" : "2011-12-20 13:01:43", // date
                 "t" : "Yeah. Indeed!"		 // text 
