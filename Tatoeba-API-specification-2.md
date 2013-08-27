@@ -213,6 +213,7 @@ Returns the search results. The key part of the response consists of the array w
 	{
 		"t" : "I am hungry.",     // text
 		"l" : "eng",              // lang
+		"u" : 123        // user
 		"i" : 234                 // id
 	},
 	...
