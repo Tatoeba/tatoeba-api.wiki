@@ -293,6 +293,24 @@ getSentenceDetails() response contains an array of sentences, each of which may 
 			{"name": "Jack", "id": 1, "img":"http://www.tatoeba.org/img/profiles_36/001.png"},         
 			{"name": "Ivo", "id": 2, "img":"http://www.tatoeba.org/img/profiles_36/002.png"},
 		],
+        "comments" : [
+            {
+                "id" : 134, 				// the comment id in the DB
+                "sentence_id" : 5352                            // sentence id
+                "user" : 1, 			        // the id of the user who left the comment
+                "created" : "2011-12-20 13:01:43",      // date created
+                "modified" : "2011-12-20 13:01:43",     // date modified
+                "text" : "Yeah. Indeed!"		// the text of the comment
+            },
+            {
+                "id" : 435,
+                "sentence_id" : 5352
+                "user" : 23,
+                "created" : "2011-12-20 13:01:43",
+                "modified" : "2011-12-20 13:01:43",
+                "text" : "OKAY"
+            }, 
+        ],
         "ver" : 1   // int; version of the method.		
 ~~~
 
@@ -324,6 +342,14 @@ getSentenceDetails() response contains an array of sentences, each of which may 
 			{"n": "Jack", "id": 1, "im":"http://www.tatoeba.org/img/profiles_36/001.png"}, // name, id, img
 			{"n": "Ivo", "id": 2, "im":"http://www.tatoeba.org/img/profiles_36/002.png"},  // name, id, img
 		],
+        "c" : [
+                "id" : 435,
+                "sid" : 342352,
+                "u" : 23,
+                "c" : "2011-12-20 13:01:43",
+                "m" : "2011-12-20 13:01:43",
+                "t" : "OKAY"
+        ],
         "v" : 1   // ver
 ~~~
 
@@ -340,6 +366,7 @@ Requests details of one comment, specified by its ID.
         "comments" : [
             {
                 "id" : 134, 				// the comment id in the DB
+                "sid" : 5352                            // sentence id
                 "user" : 1, 			        // the id of the user who left the comment
                 "created" : "2011-12-20 13:01:43",      // date created
                 "modified" : "2011-12-20 13:01:43",     // date modified
@@ -347,6 +374,7 @@ Requests details of one comment, specified by its ID.
             },            
             {
                 "id" : 455,
+                "sid" : 5463,
                 "user" : 1,
                 "created" : "2011-12-20 13:01:43",
                 "modified" : "2011-12-20 13:01:43",    
@@ -354,6 +382,7 @@ Requests details of one comment, specified by its ID.
             },            
             {
                 "id" : 457,
+                "sid" : 435234,
                 "user" : 2,
                 "created" : "2011-12-20 13:01:43",
                 "modified" : "2011-12-20 13:01:43",
@@ -368,6 +397,7 @@ Requests details of one comment, specified by its ID.
         "c" : [ 
             {
                 "id" : 134, 		 // id
+                "sid" : 543,             // sentence id
                 "u" : 1, 				 // user
                 "c" : "2011-12-20 13:01:43", // created
                 "m" : "2011-12-20 13:01:43", // modified
