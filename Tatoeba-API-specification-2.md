@@ -290,8 +290,8 @@ getSentenceDetails() response contains an array of sentences, each of which may 
          ],
 		 
 		"users": [ // User ID comes from the DB, "img" links to a userpic.
-			{"name": "Jack", "id": 1},   
-			{"name": "Ivo", "id": 2},
+			{"name": "Jack", "id": 1, "date" : "2013-03-02 09:45:12"},  // date profile was last changed
+			{"name": "Ivo", "id": 2, "date" : "2013-03-02 09:45:12"},
 		],
         "comments" : [
             {
@@ -339,8 +339,8 @@ getSentenceDetails() response contains an array of sentences, each of which may 
  		],
             
 		"u": [ // users
-			{"n": "Jack", "id": 1 }, // name, id,
-			{"n": "Ivo", "id": 2 }
+			{"n": "Jack", "id": 1, "d" : "2013-04-15 01:12:34"  }, // name, id, date
+			{"n": "Ivo", "id": 2, "d" : "2013-04-15 01:12:34" }
 		],
         "c" : [
                 "id" : 435,
@@ -356,13 +356,13 @@ getSentenceDetails() response contains an array of sentences, each of which may 
 ### getCommentDetails() request
 Requests details of one comment, specified by its ID.
 ~~~
-        "id": 8341                    // int; the ID of the sentence to be looked up
+        "id": 8341                    // int; the ID of the comment to be looked up
         "ver" : 1                     // int; version of the request
 ~~~
 
 ### getCommentDetails() response
 ~~~
-        "comments" : [
+        "comment" : [
             {
                 "id" : 134, 				// the comment id in the DB
                 "sid" : 5352                            // sentence id
@@ -370,22 +370,6 @@ Requests details of one comment, specified by its ID.
                 "created" : "2011-12-20 13:01:43",      // date created
                 "modified" : "2011-12-20 13:01:43",     // date modified
                 "text" : "Yeah. Indeed!"		// the text of the comment
-            },            
-            {
-                "id" : 455,
-                "sid" : 5463,
-                "user" : 1,
-                "created" : "2011-12-20 13:01:43",
-                "modified" : "2011-12-20 13:01:43",    
-                "text" : "Let us review it once again."
-            },            
-            {
-                "id" : 457,
-                "sid" : 435234,
-                "user" : 2,
-                "created" : "2011-12-20 13:01:43",
-                "modified" : "2011-12-20 13:01:43",
-                "text" : "The topic is closed."
             }
         ]
 ~~~
@@ -401,8 +385,7 @@ Requests details of one comment, specified by its ID.
                 "c" : "2011-12-20 13:01:43", // created
                 "m" : "2011-12-20 13:01:43", // modified
                 "t" : "Yeah. Indeed!"		 // text 
-            },            
-			...
+            }           
         ]
 ~~~
 
@@ -410,7 +393,7 @@ Requests details of one comment, specified by its ID.
 ### getUserDetails() request
 Requests a user profile, specified by its ID.
 ~~~
-        "id": 8341                    // int; the ID of the sentence to be looked up
+        "id": 8341                    // int; the ID of the user to be looked up
         "ver" : 1                     // int; version of the request
 ~~~
 
@@ -425,6 +408,7 @@ Requests a user profile, specified by its ID.
 ~~~
 
 ### getUsers() request
+To retrieve a list of users, optionally filtered
 ~~~
        
 ~~~
