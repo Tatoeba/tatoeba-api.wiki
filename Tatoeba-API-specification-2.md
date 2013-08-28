@@ -130,6 +130,7 @@ Returns the search results. The key part of the response consists of the array w
 * Each object contains the "text" field with a sentence, that satisfied the search criteria. 
 * Each object might have the "direct" array, filled with the IDs of (pointers to) the other sentences, which act as the direct translations for the given one. If no translations were found for the sentence, the "direct" field is left uninitialized.
 * Each object might have the "indirect" array, filled with the IDs of (pointers to) the other sentences, which act as the indirect translations for the given one. If no indirect translations were found/requested for the sentence, the "indirect" field is left uninitialized.
+* The indirect and direct results will be limited to 5 items each. The user can be presented with a UI widget "view more translations" to asynchronously fetch the next block of translations.
 ~~~
 "ver" : 2,
 "total" : 214,   // total amount of sentences found .
