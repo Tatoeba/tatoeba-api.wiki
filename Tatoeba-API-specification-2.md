@@ -35,12 +35,12 @@ A complete JSON-RPC 2.0 Request object includes several mandatory fields:
     "id" : 123,                // int
     "method" : "search",   
     "params" : {      // the message
-		"query": "honger",       
-		"from" : "nld",          
-		"to" : "eng",            
-		"items" : [0,15],        
-		"options" : 0x1|0x4, 
-		"ver" : 1 
+        "query": "honger",       
+        "from" : "nld",          
+        "to" : "eng",            
+        "items" : [0,15],        
+        "options" : 0x1|0x4, 
+        "ver" : 1 
     }  
 }
 ~~~
@@ -51,12 +51,12 @@ For transmission the messages will have to be minified. Each method handles its 
 
 The following message:
 ~~~
-	"query": "honger",       
-	"from" : "nld",          
-	"to" : "eng",            
-	"items" : [0,15],        
-	"options" : 0x1, 
-	"ver" : 1 
+    "query": "honger",
+    "from" : "nld",          
+    "to" : "eng",            
+    "items" : [0,15],        
+    "options" : 0x1, 
+    "ver" : 1 
 ~~~  
 
 Can be minified to this:
@@ -65,8 +65,9 @@ Can be minified to this:
 ~~~    
 
 Two steps to minify:
+
 1. use the short aliases for the fields
-2. remove all the unnecessary white-space characters.  
+2. remove all white-space characters.  
 
 ## Method Reference
 
@@ -75,12 +76,12 @@ A search for sentences optionally including their translations. Basically the sa
 
 #### _request_
 ~~~
-        "ver" : 1
-        "query": "honger",       // string  The query
-        "from" : "nld",          // string  The source language 
-        "to" : "eng",            // string  The target language
-        "items" : [0,15],        // Range of the results to display
-        "options" : 0x1|0x2|0x4, // bit-flag int;
+    "version" : 1
+    "query": "honger",       // string  The query
+    "from" : "nld",          // string  The source language 
+    "to" : "eng",            // string  The target language
+    "items" : [0,15],        // Range of the results to display
+    "options" : 0x1|0x2|0x4, // bit-flag int;
 ~~~ 
 The "options" field indicates if translations and/or comments are requested.:
 ~~~
@@ -92,7 +93,7 @@ The default value of "options" will be 0x1. The number of direct, indirect trans
 
 #### _response_
 ~~~
-    "ver" : 1,
+    "version" : 1,
     "total" : 214,
     "sentences" : [
         {
@@ -129,317 +130,186 @@ The default value of "options" will be 0x1. The number of direct, indirect trans
     ]
 ~~~
 
-#### Minified search() response
-~~~
-"v" : 2,      //ver
-"t" : 214,    // total
-"s" : [       //sentences
-	{
-		"t" : "Ik heb honger.",   // text
-		"l" : "nld",     // lang
-		"a" : 1,         // has audio
-		"u" : 123        // user
-		"id" : 123        // id
-		"d": [234,235],  // direct
-		"i" : [678, 789] // indirect
-	},
-	
-	{
-		"t" : "I am hungry.",     // text
-		"l" : "eng",              // lang
-		"a" : 1,                  // has audio 
-		"u" : 123                 // user
-		"id" : 234                // id
-	},
-	...
-]
-~~~
+### 2) `getSentenceDetails()`
+For a single sentence.
 
-
-### getSentenceDetails() request
-Requests details of one sentence, specified by its ID.
+#### _request_
 ~~~
-        "id": 8341                    // int; the ID of the sentence to be looked up
-        "options" : 0x1 | 0x2 | 0x4,  // bit-flag int; see the next block for available options.
-        "ver" : 1                     // int; version of the request
+    "version" : 1,
+    "id": 8341,
+    "options" : 0x1 | 0x2 | 0x4 
 ~~~
 The following options are supported:
 ~~~
-int direct = 0x1;    // include direct translations
-int indirect = 0x2;  // include indirect translations
-int comments = 0x4;  // include comments
+0x1 = direct translations (limited to 5)
+0x2 = indirect translations (limited to 5)
+0x4 = comments (limited to 8)
 ~~~
-Include direct translations (0x1) is the default value if no "options" field was provided.
+The default value of "options" will be 0x1.
 
-
-#### Minified getSentenceDetails() request
-
+#### _response_
 ~~~
-        "id": 8341               // id
-        "o" : 0x1 | 0x2 | 0x4,  // options
-        "v" : 1                 // ver
-~~~
-
-### getSentenceDetails() response
-getSentenceDetails() response contains an array of sentences, each of which may have the "direct" and "indirect" arrays, filled with the IDs of the other sentences. It works the same way as in search() response.  getSentenceDetails() response also contains an array of comments and a complimentary array of users. Each comment is linked to its author through the "user" field, which contains an ID of a user, from the "users" array.
-~~~
-        "sentence" : [
-			{ 
-				"text" : "Ik heb honger.", // the first sentence in the results
-				"lang" : "nld",            // source language, corresponds to the "from" in request.
-				"user" : 123
-				"created" : "2013-04-15 01:12:34",   // date created
-				"modified" : "2013-06-01 07:14:01",   // date modified
-				"id" : 123                 // the DB id of the sentence
-				"direct": [985, 781], 	   // int[]; array of pointers (by id) to the direct translations 
-				"indirect" : [278] 		   // int[]; array of pointers (by id) to the indirect translations (if requested)
-			},   
-			{ 
-				"text" : "I am hungry.",   // the 1st direct translation 
-				"lang" : "eng",
-				"user" : 123,
-				"id" : 985 
-			}, 
-			{ 
-				"text" : "I have hunger",  // the 2nd direct translation 
-				"lang" : "eng",
-				"user" : 123,
-				"id" : 781
-			}, 
-			{ 
-				"text" : "I am hungry",    // the 1st indirect translation
-				"lang": "eng",
-				"user" : 123,
-				"id" : 278
-			}  
+    "version" : 1
+    "sentence" : [
+         "id" : 8341,
+         "text" : "Ik heb honger.",
+         "lang" : "nld",
+         "tags" : [34, 56],
+         "audio" : 1,
+         "user" : 123,
+         "created" : "2013-04-15 01:12:34",
+         "modified" : "2013-06-01 07:14:01",
+         "tags" : [342,23,423],
+         "direct": [
+             {
+                 "id" : 985,
+                 "text" : "I am hungry.",
+                 "lang" : "eng",
+                 "tags" : [34, 56],
+                 "audio" : 0,
+                 "user" : 123
+             },
+             ...
          ],
-		 
-		"users": [ // User ID comes from the DB, "img" links to a userpic.
-			{"name": "Jack", "id": 1, "date" : "2013-03-02 09:45:12"},  // date profile was last changed
-			{"name": "Ivo", "id": 2, "date" : "2013-03-02 09:45:12"},
-		],
-        "comments" : [
-            {
-                "id" : 134, 				// the comment id in the DB
-                "sentence_id" : 5352                            // sentence id
-                "user" : 1, 			        // the id of the user who left the comment
-                "created" : "2011-12-20 13:01:43",      // date created
-                "modified" : "2011-12-20 13:01:43",     // date modified
-                "text" : "Yeah. Indeed!"		// the text of the comment
-            },
-            {
-                "id" : 435,
-                "sentence_id" : 5352
-                "user" : 23,
-                "created" : "2011-12-20 13:01:43",
-                "modified" : "2011-12-20 13:01:43",
-                "text" : "OKAY"
-            }, 
-        ],
-        "ver" : 1   // int; version of the method.		
+         "indirect" : [
+             { 
+                 "id" : 278,
+                 "text" : "I am hungry",
+                 "lang": "eng",
+                 "tags" : [34, 56],
+                 "audio" : 0,
+                 "user" : 123,
+             },
+             ...
+         ],
+         "users": [
+              {
+                  "name" : "Jack",
+                  "id" : 1,
+                  "date" : "2013-03-02 09:45:12"
+              },
+              ...
+         ],
+         "comments" : [
+             {
+                 "id" : 134,
+                 "sentence_id" : 5352,
+                 "user" : 1,
+                 "created" : "2011-12-20 13:01:43",
+                 "modified" : "2011-12-20 13:01:43",
+                 "text" : "Yeah. Indeed!"
+             },
+             ...
+         ]
+     ]
+~~~
+
+### 3) `getCommentDetails()`
+For a single comment
+
+#### _request_
+~~~
+    "version" : 1    
+    "id": 465,
+~~~
+
+#### _response_
+~~~
+    "version" : 1,
+    "comment" : [
+         {
+             "id" : 465,
+             "sentence_id" : 5352,
+             "lang" : "en",
+             "text" : "Yeah. Indeed!",
+             "user" : 1,
+             "created" : "2011-12-20 13:01:43",
+             "modified" : "2011-12-20 13:01:43"
+        }
+    ]
 ~~~
 
 
-#### Minified getSentenceDetails() response 
+### 4)  `getUserDetails()`
+Get a user profile by id
 
+#### _request_
 ~~~
-        "s" : [   // sentence
-			{ 
-				"t" : "Ik heb honger.", // text
-				"l" : "nld",            // lang
-				"id" : 123,              // id
-				"c" : "2013-04-15 01:12:34",  // created
-				"m" : "2013-04-15 01:12:34",  // modified
-				"u" : 453,               //user
-				"d": [985, 781], 	    // direct
- 				"i" : [278] 		    // indirect
- 			},   
- 			{ 
-				"t" : "I am hungry.",   // text
-				"l" : "eng",            // lang
-				"u" : 453,              // user
-				"id" : 453,             // id
- 				"i" : 985               // indirect
- 			}
- 		],
-            
-		"u": [ // users
-			{"n": "Jack", "id": 1, "d" : "2013-04-15 01:12:34"  }, // name, id, date
-			{"n": "Ivo", "id": 2, "d" : "2013-04-15 01:12:34" }
-		],
-        "c" : [
-                "id" : 435,
-                "sid" : 342352,
-                "u" : 23,
-                "c" : "2011-12-20 13:01:43",
-                "m" : "2011-12-20 13:01:43",
-                "t" : "OKAY"
-        ],
-        "v" : 1   // ver
+    "version" : 1
+    "id": 809
 ~~~
 
-### getCommentDetails() request
-Requests details of one comment, specified by its ID.
+#### _response_
 ~~~
-        "id": 8341                    // int; the ID of the comment to be looked up
-        "ver" : 1                     // int; version of the request
-~~~
-
-### getCommentDetails() response
-~~~
-        "comment" : [
-            {
-                "id" : 134, 				// the comment id in the DB
-                "sid" : 5352                            // sentence id
-                "user" : 1, 			        // the id of the user who left the comment
-                "created" : "2011-12-20 13:01:43",      // date created
-                "modified" : "2011-12-20 13:01:43",     // date modified
-                "text" : "Yeah. Indeed!"		// the text of the comment
-            }
-        ]
+    "version" : 1
+    "user" : [
+        {
+            "id" : 809,
+            "group_id" : 2,
+            "username" : "bob69",
+            "name" : "Bob Smith",
+            "lang" : "jp",
+            "country" : "Japan",
+            "since" : "2011-12-20 13:01:43",
+            "last_active" : "2013-01-01 10:09:04",
+            "desc" : "My name is Bob Smith. I work at Microsoft."
+            "birthday" : "1988-06-15",
+            "homepage" : "http://www.celebpics.com",
+            "img" : "http://www.tatoeba.org/img/usrs/465465.jpg",
+            "send_notifications" : 0,
+            "level" : 1
+        }
+    ]
 ~~~
 
 
-#### Minified getCommentDetails() response 
-~~~
-        "c" : [ 
-            {
-                "id" : 134, 		 // id
-                "sid" : 543,             // sentence id
-                "u" : 1, 				 // user
-                "c" : "2011-12-20 13:01:43", // created
-                "m" : "2011-12-20 13:01:43", // modified
-                "t" : "Yeah. Indeed!"		 // text 
-            }           
-        ]
-~~~
-
-
-### getUserDetails() request
-Requests a user profile, specified by its ID.
-~~~
-        "id": 8341                    // int; the ID of the user to be looked up
-        "ver" : 1                     // int; version of the request
-~~~
-
-### getUserDetails() response
-~~~
-       
-~~~
-
-### minified getUserDetails() response
-~~~
-       
-~~~
-
-### getUsers() request
+### 4) `getUsers()`
 To retrieve a list of users, optionally filtered
+
+#### _request_
 ~~~
-       
+    "version" : 1,
+    "id" : [34,542,123]
 ~~~
 
-### getUsers() response
+#### _response_
 ~~~
-       
-~~~
-
-
-### fetchWall() request
-Requests the content of the wall.
-~~~
-        "items" : [0,25], // int; number of the page to display, 0 by default. [1]
-        "ver" : 1       // int; version of the method.
-~~~
-
-#### Minified fetchWall() request 
-~~~
-        "i" : [0,25], // items
-        "v" : 1       // ver
-~~~
-
-### fetchWall() response
-fetchWall() response contains an array of user names with the corresponding IDs and an array of the wall posts. The posts can be linked to each other by populating the "replies" array with the IDs of the other posts.
-~~~
-"users": [       // User ID comes from the DB, "img" links to a userpic.
-		{"name": "Jack", "id": 1, "img":"http://www.tatoeba.org/img/profiles_36/001.png"},          
-		{"name": "Ivo", "id": 2, "img":"http://www.tatoeba.org/img/profiles_36/002.png"},
-		{"name": "Sander", "id": 3, "img":"http://www.tatoeba.org/img/profiles_36/003.png"}		
-	],
-	
-"wallPost" : [
-	{
-		"id" : 00001, 						// the wall post ID in the DB
-		"user" : 1, 						// the user who left the comment
-		"date" : "2011-12-21 15:06:21",     // the date of the wall post
-		"text" : "So how is the work on the API going?",
-		"replies" : [242342, 242343]
-	},
-	{
-		"id" : 242342,
-		"user" : 2, 
-		"date" : "2011-12-21 15:06:21", 
-		"text" : "Well, I do what I can.",
-	},
-	{
-		"id" : 242343,
-		"user" : 3, 
-		"date" : "2011-12-21 15:06:21", 
-		"text" : "Trying to allocate enough time to start.",
-	},
-	{
-		"id" : 00002,
-		"user" : 1, 
-		"date" : "2011-12-21 15:06:21", 
-		"text" : "Alright, trying to optimize the posts and maybe even comments and other stuff",
-		"replies" : [7776]
-	},
-	{
-		"id" : 7776,
-		"user" : 2, 
-		"date" : "2011-12-21 15:06:21", 
-		"text" : "Okay, what is it all about?",
-	},	
-	{
-		"id" : 00003,
-		"user" : 3, 
-		"date" : "2011-12-21 15:06:21", 
-		"text" : "Meh",
-		"replies" : [7778]		
-	},
-	{
-		"id" : 7778,
-		"user" : 2, 
-		"date" : "2011-12-21 15:06:21", 
-		"text" : "Hello, my name is :)",
-	}
-]
+    "version" : 1
+    "users" : [
+        {
+            "id" : 34,
+            "group_id" : 2,
+            "username" : "bob69",
+            "since" : "2011-12-20 13:01:43",
+            "img" : "http://www.tatoeba.org/img/usrs/465465.jpg",
+        },
+        {
+            "id" : 542,
+            "group_id" : 2,
+            "username" : "big_chuck",
+            "since" : "2011-12-20 13:01:43",
+            "img" : "http://www.tatoeba.org/img/usrs/232.jpg",
+        },
+        ...
+    ]
 ~~~
 
-#### Minified fetchWall() response 
+
+### 5) `fetchWall()`
+Get messages from wall
+
+#### _request_
 ~~~
-"u": [       // user
-		{"n": "Jack", "i": 1, "im":"http://www.tatoeba.org/img/profiles_36/001.png"}, // name, id, img          
-		{"n": "Ivo", "i": 2, "im":"http://www.tatoeba.org/img/profiles_36/002.png"},
-		{"n": "Sander", "i": 3, "im":"http://www.tatoeba.org/img/profiles_36/003.png"}		
-	],
-	
-"w" : [      // wallPost
-	{
-		"i" : 00001, 						           // id
-		"u" : 1, 						               // user
-		"d" : "2011-12-21 15:06:21",                   // date
-		"t" : "So how is the work on the API going?",  // text
-		"r" : [242342, 242343]                         // replies
-	},
-	{
-		"i" : 242342,                    // id
-		"u" : 2,                         // user
-		"d" : "2011-12-21 15:06:21",     // date
-		"t" : "Well, I do what I can.",  // text
-	},
-	...
-]
+    "ver" : 1
+    "items" : [0,25]
 ~~~
+
+#### _response_
+
+~~~
+
+~~~
+
 
 
 ## Error codes and messages.
