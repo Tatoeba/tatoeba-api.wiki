@@ -91,12 +91,6 @@ The "options" field indicates if translations and/or comments are requested.:
 The default value of "options" will be 0x1. The number of direct, indirect translations and comments returned are limited by default. The user will have to explicitly request more (eg by clicking a "see more translations" button).
 
 #### _response_
-Returns the search results. The key part of the response consists of the array with sentences. 
-* Each object contains the "text" field with a sentence, that satisfied the search criteria. 
-* Each object might have the "direct" array, filled with the IDs of (pointers to) the other sentences, which act as the direct translations for the given one. If no translations were found for the sentence, the "direct" field is left uninitialized.
-* Each object might have the "indirect" array, filled with the IDs of (pointers to) the other sentences, which act as the indirect translations for the given one. If no indirect translations were found/requested for the sentence, the "indirect" field is left uninitialized.
-* The indirect and direct results will be limited to 5 items each. The user can be presented with a UI widget "view more translations" to asynchronously fetch the next block of translations.
-
 ~~~
     "ver" : 1,
     "total" : 214,
@@ -117,14 +111,7 @@ Returns the search results. The key part of the response consists of the array w
                     "audio" : 1,
                     "user" : 123
                 },
-                {
-                    "id" : 235,
-                    "text" : "I have hunger.",
-                    "lang" : "eng",
-                    "tags" : [45, 24, 234, 2434],
-                    "audio" : 1,
-                    "user" : 456
-                }
+                ...
             ],
             "indirect" : [
                 {
@@ -135,14 +122,7 @@ Returns the search results. The key part of the response consists of the array w
                     "user" : 345,
                     "id" : 678
                 },
-                {
-                    "text" : "I am starving.",
-                    "lang" : "eng",
-                    "tags" : [45, 24, 234, 2434],
-                    "audio" : 1,
-                    "user" : 123,
-                    "id" : 789
-                }
+                ...
             ]
         },
         {
@@ -160,7 +140,8 @@ Returns the search results. The key part of the response consists of the array w
                     "tags" : [45, 24, 234, 2434],      
                     "audio" : 1,
                     "user" : 123
-                }
+                },
+                ...
             ],
             "indirect" : [
                 {
@@ -170,9 +151,11 @@ Returns the search results. The key part of the response consists of the array w
                     "tags" : [45, 24, 234, 2434],
                     "audio" : 1,
                     "user" : 345
-                }
+                },
+                ...
             ]
-        }
+        },
+        ...
     ]
 ~~~
 
