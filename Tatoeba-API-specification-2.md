@@ -1,10 +1,11 @@
 ## Preface
 Tatoeba API uses JSON-RPC 2.0 as a protocol.
+http://www.jsonrpc.org/specification
 
 ### API and protocol versioning
-Each request and response must contain a version field:
+Each request and response must contain a version field which indicates which version of the given method is wanted:
 `... , "params":{"ver":1, ...},...`
-Versioning methods and responses is there to provide a greater flexibility. Each time the argument list of a method is modified, the version of the method has to be increased by one. The server must be aware of all the previous versions and must be able to execute the older versions of the methods in order to maintain the backward compatibility with the outdated clients. The version of response returned by the server has to match the version of the request sent by the client. 
+Versioning the methods helps to provide greater flexibility to the development and overall functionality of the API. Versioning strings are simply "1", "2", "3", etc. and they simply qualify the method name. The server and client implement method versioning (and naming) in each its own way.
 
 ### Pagination
 Whenever a processed query generates a long list of results, not all the results are sent back to the client. The client has to specify the required range of the results. If no range is specified, an error is returned.
@@ -25,15 +26,13 @@ The language encoding is [ISO 639-3](http://en.wikipedia.org/wiki/ISO_639-3), wh
 * "jpn" => "Japanese"
 * "fra" => "French"
 
-and so on.
 
-
-### Examples in this document
-A whole JSON-RPC 2.0 Request object (a packet, a message).
+### JSON-RPC header
+A complete JSON-RPC 2.0 Request object includes several mandatory fields:
 ~~~
 {  
     "jsonrpc" : "2.0",  
-    "id" : 123,  
+    "id" : 123,                // int
     "method" : "search",   
     "params" : {  
 		"query": "honger",       
@@ -45,33 +44,10 @@ A whole JSON-RPC 2.0 Request object (a packet, a message).
     }  
 }
 ~~~
-Fields "jsonrpc", "id", "method", "params" and "result" are covered by [JSON-RPC 2.x specification](http://www.jsonrpc.org/specification). They are considered to be a part of "the header" and are not going to be included into the examples in this document.  
-
-Hence:
-~~~
-	"query": "honger",       
-	"from" : "nld",          
-	"to" : "eng",            
-	"items" : [0,15],        
-	"options" : 0x1|0x4, 
-	"ver" : 1 
-~~~
-### The "id" field 
-The "id" field in the examples further in this document has a local scope and should be parsed in the context of the other fields of an object.
-~~~
-"sentences" : [
-	{"id" : 523, ...},
-	{"id" : 427, ...},
-	{"id" : 922, ...},
-	...
-]
-~~~
-Here "id" identifies each individual sentence object and matches the "id" field in the DB.
-
-
+The "jsonrcp", "id", and "method" fields are the mandatory part. The "id" field is to correlate the request with the response. The "params" field is where we store the data. For the rest of this document, the mandatory fields will be omitted and only the "params" field will be illustrated. 
 
 ### Minification
-As JSON-RPC is based on JavaScript, the regular JS technique of minifying could be applied to the messages, sent through Tatoeba API.  
+The 
 
 Consider the following message:
 ~~~
