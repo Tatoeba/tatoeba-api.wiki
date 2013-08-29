@@ -73,7 +73,7 @@ Two steps to minify:
 ### search()
 A search for sentences optionally including their translations. Basically the same thing as the search bar at the top of the page on tatoeba.org
 
-# request
+#### request
 ~~~
         "ver" : 1
         "query": "honger",       // string  The query
@@ -90,7 +90,7 @@ The "options" field indicates if translations and/or comments are wanted.:
 ~~~
 The default value of "options" will be 0x1. The number of direct, indirect translations and comments are limited by default. The user will have to explicitly request more (eg by clicking a "see more translations" button).
 
-# response
+#### response
 Returns the search results. The key part of the response consists of the array with sentences. 
 * Each object contains the "text" field with a sentence, that satisfied the search criteria. 
 * Each object might have the "direct" array, filled with the IDs of (pointers to) the other sentences, which act as the direct translations for the given one. If no translations were found for the sentence, the "direct" field is left uninitialized.
