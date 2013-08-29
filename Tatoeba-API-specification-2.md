@@ -70,9 +70,7 @@ Two steps to minify:
 2. remove all white-space characters.  
 
 ## Method Reference
-Unless otherwise noted, all "id" fields here exactly the id fields currently registered in the Tatoeba database. This has the implication that:
-
-1. It is not a good idea to use these "id" fields as primary keys for tables on any client database
+Unless otherwise noted, all "id" fields here exactly the id fields currently registered in the Tatoeba database. "user_id" and "username" is returned with each sentence/comment/message so that the client has only enough information to display the username (the "owner") and construct a link to the user's profile.
 
 ### 1) `search()`
 A search for sentences optionally including their translations. Basically the same thing as the search bar at the top of the page on tatoeba.org
