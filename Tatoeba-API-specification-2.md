@@ -70,6 +70,9 @@ Two steps to minify:
 2. remove all white-space characters.  
 
 ## Method Reference
+Unless otherwise noted, all "id" fields here exactly the id fields currently registered in the Tatoeba database. This has the implication that:
+
+1. It is not a good idea to use these "id" fields as primary keys for tables on any client database
 
 ### 1) `search()`
 A search for sentences optionally including their translations. Basically the same thing as the search bar at the top of the page on tatoeba.org
