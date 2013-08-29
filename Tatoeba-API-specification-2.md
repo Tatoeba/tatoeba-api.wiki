@@ -92,6 +92,7 @@ The "options" field indicates if translations and/or comments are requested.:
 The default value of "options" will be 0x1. The number of direct, indirect translations and comments returned are limited by default. The user will have to explicitly request more (eg by clicking a "see more translations" button).
 
 #### _response_
+"username" is current owner of the sentence, not the author.
 ~~~
     "version" : 1,
     "total" : 214,
@@ -102,7 +103,8 @@ The default value of "options" will be 0x1. The number of direct, indirect trans
             "lang" : "nld",
             "tags" : [45, 24, 234, 2434],
             "audio" : 0,
-            "user" : 789,
+            "user_id" : 789,
+            "username" : "snape",
             "direct": [
                 {
                     "id" : 234,
@@ -110,18 +112,20 @@ The default value of "options" will be 0x1. The number of direct, indirect trans
                     "lang" : "eng",
                     "tags" : [45, 24, 234, 2434],    
                     "audio" : 1,
-                    "user" : 123
+                    "user_id" : 123,
+                    "username" : "george"
                 },
                 ...
             ],
             "indirect" : [
                 {
+                    "id" : 678
                     "text" : "I want to eat.",
                     "lang": "eng",
                     "tags" : [45, 24, 234, 2434],
                     "audio" : 1,
-                    "user" : 345,
-                    "id" : 678
+                    "user_id" : 345,
+                    "username" : "ballface69"
                 },
                 ...
             ]
@@ -156,7 +160,8 @@ The default value of "options" will be 0x1.
          "lang" : "nld",
          "tags" : [34, 56],
          "audio" : 1,
-         "user" : 123,
+         "user_id" : 123,
+         "username" : "ronnal42",
          "created" : "2013-04-15 01:12:34",
          "modified" : "2013-06-01 07:14:01",
          "tags" : [342,23,423],
@@ -167,7 +172,8 @@ The default value of "options" will be 0x1.
                  "lang" : "eng",
                  "tags" : [34, 56],
                  "audio" : 0,
-                 "user" : 123
+                 "user_id" : 123,
+                 "username" : "hermonie granger"
              },
              ...
          ],
@@ -178,23 +184,17 @@ The default value of "options" will be 0x1.
                  "lang": "eng",
                  "tags" : [34, 56],
                  "audio" : 0,
-                 "user" : 123,
+                 "user_id" : 123,
+                 "username" : "Harry Potter"
              },
              ...
-         ],
-         "users": [
-              {
-                  "name" : "Jack",
-                  "id" : 1,
-                  "date" : "2013-03-02 09:45:12"
-              },
-              ...
          ],
          "comments" : [
              {
                  "id" : 134,
                  "sentence_id" : 5352,
-                 "user" : 1,
+                 "user_id" : 1,
+                 "username" : "albus dumbledor",
                  "created" : "2011-12-20 13:01:43",
                  "modified" : "2011-12-20 13:01:43",
                  "text" : "Yeah. Indeed!"
@@ -222,7 +222,8 @@ For a single comment
              "sentence_id" : 5352,
              "lang" : "en",
              "text" : "Yeah. Indeed!",
-             "user" : 1,
+             "user_id" : 1,
+             "username" : "lydia"
              "created" : "2011-12-20 13:01:43",
              "modified" : "2011-12-20 13:01:43"
         }
@@ -263,7 +264,7 @@ Get a user profile by id
 ~~~
 
 
-### 4) `getUsers()`
+### 5) `getUsers()`
 To retrieve a list of users, optionally filtered
 
 #### _request_
@@ -295,7 +296,7 @@ To retrieve a list of users, optionally filtered
 ~~~
 
 
-### 5) `fetchWall()`
+### 6) `fetchWall()`
 Get messages from wall
 
 #### _request_
@@ -307,7 +308,28 @@ Get messages from wall
 #### _response_
 
 ~~~
-
+"wallPosts" : [
+    {
+        "id" : 00001,
+        "user_id" : 1,
+        "username" : "sarah",
+        "created" : "2011-12-21 15:06:21",
+        "modified" : "2013-01-15 09:04:30",
+        "text" : "So how is the work on the API going?",
+        "reply_total" : 25,
+        "replies" : [
+            {
+                "id" : 242342,
+                "user_id" : 2, 
+                "username" : "mohammad",
+                "date" : "2011-12-21 15:06:21", 
+                "text" : "Well, I do what I can."
+            },
+            ...
+        ]
+    },
+    ...
+]
 ~~~
 
 
