@@ -125,36 +125,6 @@ The default value of "options" will be 0x1. The number of direct, indirect trans
                 ...
             ]
         },
-        {
-            "id" : 223,
-            "text" : "Heeft u honger?",
-            "lang" : "nld",
-            "tags" : [45, 24, 234, 2434],
-            "audio" : 1,
-            "user" : 567,
-            "direct": [
-                {
-                    "id" : 568,
-                    "text" : "Are you hungry?",
-                    "lang" : "eng",
-                    "tags" : [45, 24, 234, 2434],      
-                    "audio" : 1,
-                    "user" : 123
-                },
-                ...
-            ],
-            "indirect" : [
-                {
-                    "id" : 998,
-                    "text" : "Do you want to eat?",
-                    "lang": "eng",
-                    "tags" : [45, 24, 234, 2434],
-                    "audio" : 1,
-                    "user" : 345
-                },
-                ...
-            ]
-        },
         ...
     ]
 ~~~
