@@ -82,13 +82,13 @@ A search for sentences optionally including their translations. Basically the sa
         "items" : [0,15],        // Range of the results to display
         "options" : 0x1|0x2|0x4, // bit-flag int;
 ~~~ 
-The "options" field indicates if translations and/or comments are wanted.:
+The "options" field indicates if translations and/or comments are requested.:
 ~~~
-0x1 = return direct translations (limited to 5)
-0x2 = return indirect translations (limited to 5)
-0x4 = return comments (limited to 8)
+0x1 = direct translations (limited to 5)
+0x2 = indirect translations (limited to 5)
+0x4 = comments (limited to 8)
 ~~~
-The default value of "options" will be 0x1. The number of direct, indirect translations and comments are limited by default. The user will have to explicitly request more (eg by clicking a "see more translations" button).
+The default value of "options" will be 0x1. The number of direct, indirect translations and comments returned are limited by default. The user will have to explicitly request more (eg by clicking a "see more translations" button).
 
 #### _response_
 Returns the search results. The key part of the response consists of the array with sentences. 
@@ -97,77 +97,82 @@ Returns the search results. The key part of the response consists of the array w
 * Each object might have the "indirect" array, filled with the IDs of (pointers to) the other sentences, which act as the indirect translations for the given one. If no indirect translations were found/requested for the sentence, the "indirect" field is left uninitialized.
 * The indirect and direct results will be limited to 5 items each. The user can be presented with a UI widget "view more translations" to asynchronously fetch the next block of translations.
 ~~~
-"ver" : 2,
-"total" : 214,   // total amount of sentences found .
-"sentences" : [
-	{
-		"text" : "Ik heb honger.",   // the first sentence in the results
-		"lang" : "nld",              // source language, corresponds to the "from" in request.
-		"audio" : 0,                 // has audio, 0 = no, 1 = yes
-		"user" : 789,                // user id (the "owner" of the sentence)
-		"id" : 123,                  // the DB id of the sentence
-		"direct": [234,235],         // int[]; array of pointers (by id) to the direct translations 
-		"indirect" : [678, 789]      // int[]; array of pointers (by id) to the indirect translations
-	},
-	
-	{
-		"text" : "I am hungry.",     // the first direct translation
-		"lang" : "eng",              // destination language, corresponds to the "to" in request
-		"audio" : 1
-		"user" : 123,
-		"id" : 234                   // int; the sentence ID in the database
-	},
-	
-	{
-		"text" : "I have hunger.",   // the second direct translation
-		"lang" : "eng",
-		"audio" : 1,
-		"user" : 456,
-		"id" : 235
-	},
-	
-	{ 
-		"text" : "I want to eat.",   // the first indirect translation
-		"lang": "eng",
-		"audio" : 1,
-		"user" : 345,
-		"id" : 678
-	},
-	
-	{
-		"text" : "I am starving.",   // the second indirect translation
-		"lang" : "eng",
-		"audio" : 1,
-		"user" : 123,
-		"id" : 789
-	},
-	
-	{
-		"text" : "Heeft u honger?",  // the second sentence in the results
-		"lang" : "nld",
-		"audio" : 1,
-		"id" : 223,
-		"user" : 567,
-		"direct": [568],             // int[]; array of pointers (by id) to the direct translations 
-		"indirect" : [998]           // int[]; array of pointers (by id) to the indirect translations 
-	},
-	
-	{
-		"text" : "Are you hungry?",
-		"lang" : "eng",
-		"audio" : 1,
-		"user" : 987
-		"id" : 568
-	},
-	
-	{ 
-		"text" : "Do you want to eat?",
-		"lang": "eng",
-		"audio" : 1,
-		"user" : 123
-		"id" : 998
-	}	
-]
+    "ver" : 1,
+    "total" : 214,
+    "sentences" : [
+        {
+            "id" : 123,
+            "text" : "Ik heb honger.",
+            "lang" : "nld",
+            "tags" : [45, 24, 234, 2434],
+            "audio" : 0,
+            "user" : 789,
+            "direct": [
+                {
+                    "id" : 234,
+                    "text" : "I am hungry.",
+                    "lang" : "eng",
+                    "tags" : [45, 24, 234, 2434],    
+                    "audio" : 1,
+                    "user" : 123
+                },
+                {
+                    "id" : 235,
+                    "text" : "I have hunger.",
+                    "lang" : "eng",
+                    "tags" : [45, 24, 234, 2434],
+                    "audio" : 1,
+                    "user" : 456
+                }
+            ],
+            "indirect" : [
+                {
+                    "text" : "I want to eat.",
+                    "lang": "eng",
+                    "tags" : [45, 24, 234, 2434],
+                    "audio" : 1,
+                    "user" : 345,
+                    "id" : 678
+                },
+                {
+                    "text" : "I am starving.",
+                    "lang" : "eng",
+                    "tags" : [45, 24, 234, 2434],
+                    "audio" : 1,
+                    "user" : 123,
+                    "id" : 789
+                }
+            ]
+        },
+        {
+            "id" : 223,
+            "text" : "Heeft u honger?",
+            "lang" : "nld",
+            "tags" : [45, 24, 234, 2434],
+            "audio" : 1,
+            "user" : 567,
+            "direct": [
+                {
+                    "id" : 568,
+                    "text" : "Are you hungry?",
+                    "lang" : "eng",
+                    "tags" : [45, 24, 234, 2434],      
+                    "audio" : 1,
+                    "user" : 123
+                }
+            ],
+            "indirect" : [
+                {
+                    "id" : 998,
+                    "text" : "Do you want to eat?",
+                    "lang": "eng",
+                    "tags" : [45, 24, 234, 2434],
+                    "audio" : 1,
+                    "user" : 345
+                }
+            ]
+        }
+    ]
 ~~~
 
 #### Minified search() response
