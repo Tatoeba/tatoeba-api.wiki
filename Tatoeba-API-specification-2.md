@@ -1,6 +1,6 @@
-## Preface
-Tatoeba API uses JSON-RPC 2.0 as a protocol.
-http://www.jsonrpc.org/specification
+## Introduction
+The Tatoeba API uses JSON-RPC 2.0 as its protocol: http://www.jsonrpc.org/specification
+Tatoeba
 
 ### API and protocol versioning
 Each request and response must contain a version field which indicates which version of the given method is wanted:
@@ -20,7 +20,7 @@ Client is solely responsible for implementing the pagination logic, the server o
 
 
 ### Language codes
-The language encoding is [ISO 639-3](http://en.wikipedia.org/wiki/ISO_639-3), which is 3 lowercase ASCII letters. Language encodings are used for two purposes: the language of the UI and the language of each and every sentence. The list is long so it was put in a separate page, but here is a sample:
+The language encoding is [ISO 639-3](http://en.wikipedia.org/wiki/ISO_639-3), which is 3 lowercase ASCII letters. The list is long so it was put in a separate page, but here is a sample:
 * "ara" => "Arabic
 * "eng" => "English"
 * "jpn" => "Japanese"
@@ -34,7 +34,7 @@ A complete JSON-RPC 2.0 Request object includes several mandatory fields:
     "jsonrpc" : "2.0",  
     "id" : 123,                // int
     "method" : "search",   
-    "params" : {  
+    "params" : {      // the message
 		"query": "honger",       
 		"from" : "nld",          
 		"to" : "eng",            
@@ -47,9 +47,9 @@ A complete JSON-RPC 2.0 Request object includes several mandatory fields:
 The "jsonrcp", "id", and "method" fields are the mandatory part. The "id" field is to correlate the request with the response. The "params" field is where we store the data. For the rest of this document, the mandatory fields will be omitted and only the "params" field will be illustrated. 
 
 ### Minification
-The 
+For transmission the messages will have to be minified. Each method handles its own minification.
 
-Consider the following message:
+The following message:
 ~~~
 	"query": "honger",       
 	"from" : "nld",          
@@ -59,49 +59,38 @@ Consider the following message:
 	"ver" : 1 
 ~~~  
 
-It could be minified down to this:
+Can be minified to this:
 ~~~
 "q":"honger","f":"nld","t":"eng","i":[0,15],"o":0x1,"v":1
 ~~~    
-  
-Currently it is suggested that each request and response should have two versions: full (human readable) and minified (optimized for sending). Both server and client should minify the messages before they are sent and de-minify them upon the receiving for the sake of simpler debugging and better readability of the app/server code.
 
-There are two steps to take in order to minify a regular message: 1) use the short aliases for the fields; 2) remove all the unnecessary white-space characters.  
+Two steps to minify:
+1. use the short aliases for the fields
+2. remove all the unnecessary white-space characters.  
 
-However, the minified versions of the packets in this document still have the white-space characters for better readability.
+## Method Reference
 
-## API reference
+### search()
+A search for sentences optionally including their translations. Basically the same thing as the search bar at the top of the page on tatoeba.org
 
-### search() request
-Performs the search of the given key words in the Tatoeba DB.
+# request
 ~~~
-        "query": "honger",       // string; A string to be used as a search query by the server. 
-        "from" : "nld",          // string; the language of the query string, "eng" by default. 
-        "to" : "eng",            // string; the language to translate results to, "eng" by default.
-        "items" : [0,15],        // [int, int]; Range of the results to display [1].
-        "options" : 0x1|0x2|0x4, // bit-flag int; [2]
-        "ver" : 1                // int; version of the method.
+        "ver" : 1
+        "query": "honger",       // string  The query
+        "from" : "nld",          // string  The source language 
+        "to" : "eng",            // string  The target language
+        "items" : [0,15],        // Range of the results to display
+        "options" : 0x1|0x2|0x4, // bit-flag int;
+~~~ 
+The "options" field indicates if translations and/or comments are wanted.:
 ~~~
-[1] - See ["Pagination"](http://github.com/trang/tatoeba-api/wiki/Tatoeba-API-specification#pagination).  
-[2] - The following options are supported:
+0x1 = return direct translations (limited to 5)
+0x2 = return indirect translations (limited to 5)
+0x4 = return comments (limited to 8)
 ~~~
-int direct = 0x1;    // include direct translations
-int indirect = 0x2;  // include indirect translations
-int comments = 0x4;  // include comments
-~~~
-Include direct translations (0x1) is the default value if no "options" field was provided.
+The default value of "options" will be 0x1. The number of direct, indirect translations and comments are limited by default. The user will have to explicitly request more (eg by clicking a "see more translations" button).
 
-#### Minified search() request
-~~~
-        "q": "honger",     // query
-        "f" : "nld",       // from
-        "t" : "eng",       // to
-        "i" : [0,15],      // items
-        "o" : 0x1|0x2|0x4, // options
-        "v" : 1            // ver
-~~~
-
-### search() response
+# response
 Returns the search results. The key part of the response consists of the array with sentences. 
 * Each object contains the "text" field with a sentence, that satisfied the search criteria. 
 * Each object might have the "direct" array, filled with the IDs of (pointers to) the other sentences, which act as the direct translations for the given one. If no translations were found for the sentence, the "direct" field is left uninitialized.
