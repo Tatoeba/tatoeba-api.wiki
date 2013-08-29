@@ -70,7 +70,7 @@ Two steps to minify:
 
 ## Method Reference
 
-### 1) search()
+### 1) `search()`
 A search for sentences optionally including their translations. Basically the same thing as the search bar at the top of the page on tatoeba.org
 
 #### _request_
