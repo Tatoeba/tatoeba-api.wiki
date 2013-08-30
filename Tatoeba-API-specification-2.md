@@ -34,17 +34,17 @@ A complete JSON-RPC 2.0 Request object includes several mandatory fields:
     "jsonrpc" : "2.0",  
     "id" : 123,                // int
     "method" : "search",   
-    "params" : {      // the message
+    "params" : {
         "query": "honger",       
         "from" : "nld",          
         "to" : "eng",            
         "items" : [0,15],        
-        "options" : 0x1|0x4, 
+        "options" : 0x1 | 0x4, 
         "ver" : 1 
     }  
 }
 ~~~
-The "jsonrcp", "id", and "method" fields are the mandatory part. The "id" field is to correlate the request with the response. The "params" field is where we store the data. For the rest of this document, the mandatory fields will be omitted and only the "params" field will be illustrated. 
+The "jsonrcp", "id", and "method" fields are the mandatory part. The "id" field is to correlate the request with the response. The "params" field is where we store the data, the "message". For the rest of this document, the mandatory fields will be omitted and only the "params" field will be illustrated. 
 
 ### Minification
 For transmission the messages will have to be minified. Each method handles its own minification.
