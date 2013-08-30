@@ -90,10 +90,10 @@ The "options" field indicates if translations and/or comments are requested.:
 0x2 = indirect translations (limited to 5)
 0x4 = include sentence meta
 ~~~
-The default value of "options" will be 0x1. The number of direct, indirect translations and comments returned are limited by default. The user will have to explicitly request more (eg by clicking a "see more translations" button). Sentence meta are the fields "tags", "audio", "user_id", and "username".
+The default value of "options" will be 0x1. The number of direct, indirect translations and comments returned are limited by default. The user will have to explicitly request more (eg by clicking a "see more translations" button). Sentence meta are the fields "tags", "audio", "user_id", and "username", and "comments".
 
 #### _response_
-Here is a sample response which includes full options:
+Here is a sample response which includes full options. A separate request must made to retrieve the comments belonging to the sentence (with the comment id's returned in the meta).
 ~~~
     "version" : 1,
     "total" : 214,
@@ -106,6 +106,7 @@ Here is a sample response which includes full options:
             "audio" : 0,
             "user_id" : 789,
             "username" : "snape",         // current owner of the sentence (not the same as author)
+            "comments" : [342, 352, 2213],
             "direct": [234, 345, 43],
             "indirect" : [678, 343, 5]
         },
@@ -136,7 +137,7 @@ Here is a sample response which includes full options:
     ]
 ~~~
 
-### 2) `getSentenceDetails()`
+### 2) `getSentenceDetails(int id)`
 Request details for a single sentence by id
 
 #### _request_
@@ -206,7 +207,34 @@ The default value of "options" will be 0x1.
     ]
 ~~~
 
-### 3) `getCommentDetails()`
+### 3) `getComments()`
+Fetch a list of comments specified by their id's
+
+#### _request_
+~~~
+    "version" : 1,
+    "id" : [32, 5426, 21]
+~~~
+
+#### _response_
+~~~
+    "version" : 1 ,
+    "comments" : [
+        {
+            "id" : 465,
+            "sentence_id" : 5352,
+            "lang" : "en",
+            "text" : "Yeah. Indeed!",
+            "user_id" : 1,
+            "username" : "lydia"
+            "created" : "2011-12-20 13:01:43",
+            "modified" : "2011-12-20 13:01:43"
+        },
+        ...
+    ]
+~~~
+
+### 4) `getCommentDetails()`
 Request details for a single comment by id
 
 #### _request_
@@ -233,7 +261,7 @@ Request details for a single comment by id
 ~~~
 
 
-### 4)  `getUserDetails()`
+### 5)  `getUserDetails()`
 Get a user profile by id
 
 #### _request_
@@ -264,7 +292,7 @@ Get a user profile by id
 ~~~
 
 
-### 5) `getUsers()`
+### 6) `getUsers()`
 To retrieve a list of users, optionally filtered
 
 #### _request_
@@ -296,7 +324,7 @@ To retrieve a list of users, optionally filtered
 ~~~
 
 
-### 6) `fetchWall()`
+### 7) `fetchWall()`
 Get messages from wall
 
 #### _request_
