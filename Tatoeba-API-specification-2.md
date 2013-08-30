@@ -105,12 +105,12 @@ Here is a sample response which includes full options:
             "tags" : [45, 24, 234, 2434],
             "audio" : 0,
             "user_id" : 789,
-            "username" : "snape",        // current owner of the sentence (not the same as author)
+            "username" : "snape",         // current owner of the sentence (not the same as author)
             "direct": [234, 345, 43],
             "indirect" : [678, 343, 5]
         },
         {
-            "id" : 234,          // first direct
+            "id" : 234,                  // first direct
             "text" : "I am hungry.",
             "lang" : "eng",
             "tags" : [45, 24, 234, 2434],    
@@ -120,7 +120,7 @@ Here is a sample response which includes full options:
         },
         ...
         {
-            "id" : 678,          // first indirect
+            "id" : 678,                // first indirect
             "text" : "I want to eat.",
             "lang": "eng",
             "tags" : [45, 24, 234, 2434],
