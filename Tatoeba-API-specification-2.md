@@ -12,9 +12,9 @@ Whenever a processed query generates a long list of results, not all the results
 
 The range is specified by providing the _startIndex_ and _count_:`"items" : [startIndex, count];`, the item with the _startIndex_ has to be included in the returned array.
 ~~~
-"items" : [0, 1];   // this corresponds to the first 2 items of the search results.
-"items" : [30, 10]; // this corresponds to the results 30-39.
-"items" : [25, 3];  // this corresponds to the results 25, 26 and 27.
+"page" : [0, 1];   // this corresponds to the first 2 items of the search results.
+"page" : [30, 10]; // this corresponds to the results 30-39.
+"page" : [25, 3];  // this corresponds to the results 25, 26 and 27.
 ~~~
 Client is solely responsible for implementing the pagination logic, the server only knows how to provide a specified range of results.
 
@@ -38,7 +38,7 @@ A complete JSON-RPC 2.0 Request object includes several mandatory fields:
         "query": "honger",       
         "from" : "nld",          
         "to" : "eng",            
-        "items" : [0,15],        
+        "page" : [0,15],        
         "options" : 0x1 | 0x4, 
         "ver" : 1 
     }  
@@ -54,14 +54,14 @@ The following message:
     "query": "honger",
     "from" : "nld",          
     "to" : "eng",            
-    "items" : [0,15],        
+    "page" : [0,15],        
     "options" : 0x1, 
     "ver" : 1 
 ~~~  
 
 Can be minified to this:
 ~~~
-"q":"honger","f":"nld","t":"eng","i":[0,15],"o":0x1,"v":1
+"q":"honger","f":"nld","t":"eng","p":[0,15],"o":0x1,"v":1
 ~~~    
 
 Two steps to minify:
@@ -83,7 +83,7 @@ A search for sentences optionally including their translations. Basically the sa
     "query": "honger",       // string  The query
     "from" : "nld",          // string  The source language 
     "to" : "eng",            // string  The target language
-    "items" : [0,15],
+    "page" : [0,15],
     "options" : 0x1 | 0x2 | 0x4
 ~~~ 
 The "options" field indicates if translations and/or comments are requested.:
@@ -92,7 +92,7 @@ The "options" field indicates if translations and/or comments are requested.:
 0x2 = indirect translations (limited to 5)
 0x4 = include sentence meta
 ~~~
-The default value of "options" will be 0x1. The number of direct, indirect translations and comments returned are limited by default. The user will have to explicitly request more (eg by clicking a "see more translations" button). Sentence meta are the fields "tags", "audio", "user_id", and "username", and "comments".
+The default value of "options" will be 0x1. The number of direct, indirect translations and comments returned are limited by default (translations aren't paginated). The user will have to explicitly request more (eg by clicking a "see more translations" button). Sentence meta are the fields "tags", "audio", "user_id", and "username", and "comments".
 
 #### _response_
 Here is a sample response which includes full options. A separate request must made to retrieve the comments belonging to the sentence (using the comment id's returned in the meta).
