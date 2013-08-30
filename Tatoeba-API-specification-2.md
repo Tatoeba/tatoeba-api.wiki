@@ -81,19 +81,19 @@ A search for sentences optionally including their translations. Basically the sa
     "query": "honger",       // string  The query
     "from" : "nld",          // string  The source language 
     "to" : "eng",            // string  The target language
-    "items" : [0,15],        // Range of the results to display
-    "options" : 0x1|0x2|0x4, // bit-flag int;
+    "items" : [0,15],
+    "options" : 0x1 | 0x2 | 0x4
 ~~~ 
 The "options" field indicates if translations and/or comments are requested.:
 ~~~
 0x1 = direct translations (limited to 5)
 0x2 = indirect translations (limited to 5)
-0x4 = comments (limited to 8)
+0x4 = include sentence meta
 ~~~
-The default value of "options" will be 0x1. The number of direct, indirect translations and comments returned are limited by default. The user will have to explicitly request more (eg by clicking a "see more translations" button).
+The default value of "options" will be 0x1. The number of direct, indirect translations and comments returned are limited by default. The user will have to explicitly request more (eg by clicking a "see more translations" button). Sentence meta are the fields "tags", "audio", "user_id", and "username".
 
 #### _response_
-"username" is current owner of the sentence, not the author.
+Here is a sample response which includes full options:
 ~~~
     "version" : 1,
     "total" : 214,
@@ -105,7 +105,7 @@ The default value of "options" will be 0x1. The number of direct, indirect trans
             "tags" : [45, 24, 234, 2434],
             "audio" : 0,
             "user_id" : 789,
-            "username" : "snape",
+            "username" : "snape",        // current owner of the sentence (not the same as author)
             "direct": [234, 345, 43],
             "indirect" : [678, 343, 5]
         },
@@ -137,7 +137,7 @@ The default value of "options" will be 0x1. The number of direct, indirect trans
 ~~~
 
 ### 2) `getSentenceDetails()`
-For a single sentence.
+Request details for a single sentence by id
 
 #### _request_
 ~~~
@@ -157,57 +157,57 @@ The default value of "options" will be 0x1.
 ~~~
     "version" : 1
     "sentence" : [
-         "id" : 8341,
-         "text" : "Ik heb honger.",
-         "lang" : "nld",
-         "tags" : [34, 56],
-         "audio" : 1,
-         "user_id" : 123,
-         "username" : "ronnal42",
-         "created" : "2013-04-15 01:12:34",
-         "modified" : "2013-06-01 07:14:01",
-         "tags" : [342,23,423],
-         "direct": [
-             {
-                 "id" : 985,
-                 "text" : "I am hungry.",
-                 "lang" : "eng",
-                 "tags" : [34, 56],
-                 "audio" : 0,
-                 "user_id" : 123,
-                 "username" : "hermonie granger"
-             },
-             ...
-         ],
-         "indirect" : [
-             { 
-                 "id" : 278,
-                 "text" : "I am hungry",
-                 "lang": "eng",
-                 "tags" : [34, 56],
-                 "audio" : 0,
-                 "user_id" : 123,
-                 "username" : "Harry Potter"
-             },
-             ...
-         ],
-         "comments" : [
-             {
-                 "id" : 134,
-                 "sentence_id" : 5352,
-                 "user_id" : 1,
-                 "username" : "albus dumbledor",
-                 "created" : "2011-12-20 13:01:43",
-                 "modified" : "2011-12-20 13:01:43",
-                 "text" : "Yeah. Indeed!"
-             },
-             ...
-         ]
-     ]
+        {
+             "id" : 8341,
+             "text" : "Ik heb honger.",
+             "lang" : "nld",
+             "tags" : [34, 56],
+             "audio" : 1,
+             "user_id" : 123,
+             "username" : "ronnal42",
+             "created" : "2013-04-15 01:12:34",
+             "modified" : "2013-06-01 07:14:01",
+             "tags" : [342,23,423],
+             "direct": [985, 34232, 34224],
+             "indirect" : [278, 8676, 3242]
+        },
+        {
+            "id" : 985,
+            "text" : "I am hungry.",
+            "lang" : "eng",
+            "tags" : [34, 56],
+            "audio" : 0,
+            "user_id" : 123,
+            "username" : "hermonie granger"
+        },
+        ...
+        { 
+            "id" : 278,
+            "text" : "I am hungry",
+            "lang": "eng",
+            "tags" : [34, 56],
+            "audio" : 0,
+            "user_id" : 123,
+            "username" : "Harry Potter"
+        },
+        ...
+    ],
+    "comments" : [
+        {
+            "id" : 134,
+            "sentence_id" : 5352,
+            "user_id" : 1,
+            "username" : "albus dumbledor",
+            "created" : "2011-12-20 13:01:43",
+            "modified" : "2011-12-20 13:01:43",
+            "text" : "Yeah. Indeed!"
+        },
+        ...
+    ]
 ~~~
 
 ### 3) `getCommentDetails()`
-For a single comment
+Request details for a single comment by id
 
 #### _request_
 ~~~
@@ -245,24 +245,22 @@ Get a user profile by id
 #### _response_
 ~~~
     "version" : 1
-    "user" : [
-        {
-            "id" : 809,
-            "group_id" : 2,
-            "username" : "bob69",
-            "name" : "Bob Smith",
-            "lang" : "jp",
-            "country" : "Japan",
-            "since" : "2011-12-20 13:01:43",
-            "last_active" : "2013-01-01 10:09:04",
-            "desc" : "My name is Bob Smith. I work at Microsoft."
-            "birthday" : "1988-06-15",
-            "homepage" : "http://www.celebpics.com",
-            "img" : "http://www.tatoeba.org/img/usrs/465465.jpg",
-            "send_notifications" : 0,
-            "level" : 1
-        }
-    ]
+    "user" : {
+        "id" : 809,
+        "group_id" : 2,
+        "username" : "bob69",
+        "name" : "Bob Smith",
+        "lang" : "jp",
+        "country" : "Japan",
+        "since" : "2011-12-20 13:01:43",
+        "last_active" : "2013-01-01 10:09:04",
+        "desc" : "My name is Bob Smith. I work at Microsoft.",
+        "birthday" : "1988-06-15",
+        "homepage" : "http://www.celebpics.com",
+        "img" : "http://www.tatoeba.org/img/usrs/465465.jpg",
+        "send_notifications" : 0,
+        "level" : 1
+    }
 ~~~
 
 
