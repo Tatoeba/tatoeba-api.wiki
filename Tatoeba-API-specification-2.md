@@ -367,7 +367,7 @@ A sample response with 0x2 option. Note that each post can be a reply and itself
 ~~~
 
 ### 8) `fetchWallThread()`
-Get a wall message with all it's replies by ID.
+Get a wall message by ID with all it's replies
 
 #### _request_
 ~~~
