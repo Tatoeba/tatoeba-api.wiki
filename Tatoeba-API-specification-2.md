@@ -35,12 +35,12 @@ A complete JSON-RPC 2.0 Request object includes several mandatory fields:
     "id" : 123,                // int
     "method" : "search",   
     "params" : {
+        "version" : 1 
         "query": "honger",       
         "from" : "nld",          
         "to" : "eng",            
         "page" : [0,15],        
         "options" : 0x1 | 0x4, 
-        "ver" : 1 
     }  
 }
 ~~~
@@ -302,6 +302,7 @@ To retrieve a list of users.
     "version" : 1,
     "type" : "find" | "byIDs",
     "id" : [34,542,123],
+    "page" : [0, 10],
     "query" : "bob smith"
 ~~~
 The "type" filed is used to indicate what you want the method to do: find a specific user by name, or retrieve a set of users by their ID's.
@@ -334,8 +335,8 @@ Get messages from wall
 
 #### _request_
 ~~~
-    "ver" : 1
-    "items" : [0,25]
+    "version" : 1
+    "page" : [0,25]
     "options" : 0x1 | 0x2
 ~~~
 Options default is 0x1, set to 0x2 to include the fields "created", "modified".
