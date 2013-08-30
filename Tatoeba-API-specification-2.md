@@ -223,7 +223,7 @@ Fetch a list of comments specified by their id's
     "version" : 1 ,
     "comments" : [
         {
-            "id" : 465,
+            "id" : 32,
             "sentence_id" : 5352,
             "lang" : "en",
             "text" : "Yeah. Indeed!",
@@ -295,13 +295,16 @@ Get a user profile by id
 
 
 ### 6) `getUsers()`
-To retrieve a list of users, optionally filtered
+To retrieve a list of users.
 
 #### _request_
 ~~~
     "version" : 1,
-    "id" : [34,542,123]
+    "type" : "find" | "byIDs",
+    "id" : [34,542,123],
+    "query" : "bob smith"
 ~~~
+The "type" filed is used to indicate what you want the method to do: find a specific user by name, or retrieve a set of users by their ID's.
 
 #### _response_
 ~~~
