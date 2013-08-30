@@ -226,7 +226,7 @@ Fetch a list of comments specified by their id's
             "id" : 32,
             "sentence_id" : 5352,
             "lang" : "en",
-            "text" : "Yeah. Indeed!",
+            "text" : "Skyrim belongs to the Nords!",
             "user_id" : 1,
             "username" : "lydia"
             "created" : "2011-12-20 13:01:43",
@@ -241,8 +241,8 @@ Request details for a single comment by id
 
 #### _request_
 ~~~
-    "version" : 1    
-    "id": 465,
+    "version" : 1,
+    "id": 465
 ~~~
 
 #### _response_
@@ -253,9 +253,9 @@ Request details for a single comment by id
              "id" : 465,
              "sentence_id" : 5352,
              "lang" : "en",
-             "text" : "Yeah. Indeed!",
+             "text" : "This sentence is wrong.",
              "user_id" : 1,
-             "username" : "lydia"
+             "username" : "lydia",
              "created" : "2011-12-20 13:01:43",
              "modified" : "2011-12-20 13:01:43"
         }
@@ -336,55 +336,87 @@ Get messages from wall
 ~~~
     "ver" : 1
     "items" : [0,25]
+    "options" : 0x1 | 0x2
+~~~
+Options default is 0x1, set to 0x2 to include the fields "created", "modified".
+
+#### _response_
+A sample response with 0x2 option. Note that each post can be a reply and itself have replies, the message structure (shown below) does not indicate the reply structure.
+~~~
+    "wallPosts" : [
+        {
+            "id" : 00001,
+            "user_id" : 1,
+            "username" : "sarah",
+            "created" : "2011-12-21 15:06:21",
+            "modified" : "2013-01-15 09:04:30",
+            "text" : "So how is the work on the API going?",
+            "replies" : [42342, 3324, 42422, 543534]
+        },
+        {
+            "id" : 42342,
+            "user_id" : 1,
+            "username" : "sarah",
+            "created" : "2011-12-21 15:06:21",
+            "modified" : "2013-01-15 09:04:30",
+            "text" : "Good.",
+            "replies" : [342, 531]
+        },
+        ...
+    ]
+~~~
+
+### 8) `fetchWallThread()`
+Get a wall message with all it's replies by ID.
+
+#### _request_
+~~~
+    "version" : 1,
+    "id" : 3432
 ~~~
 
 #### _response_
-
 ~~~
-"wallPosts" : [
-    {
-        "id" : 00001,
-        "user_id" : 1,
-        "username" : "sarah",
-        "created" : "2011-12-21 15:06:21",
-        "modified" : "2013-01-15 09:04:30",
-        "text" : "So how is the work on the API going?",
-        "reply_total" : 25,
-        "replies" : [
-            {
-                "id" : 242342,
-                "user_id" : 2, 
-                "username" : "mohammad",
-                "date" : "2011-12-21 15:06:21", 
-                "text" : "Well, I do what I can."
-            },
-            ...
-        ]
-    },
-    ...
-]
+    "version" : 1,
+    "wallPosts" : [
+        {
+            "id" : 3432,
+            "user_id" : 1,
+            "username" : "sarah",
+            "created" : "2011-12-21 15:06:21",
+            "modified" : "2013-01-15 09:04:30",
+            "text" : "The US government spies on the entire world.",
+            "replies" : [3324, 42422, 543534]
+        },
+        {
+            "id" : 3324,
+            "user_id" : 1,
+            "username" : "sarah",
+            "created" : "2011-12-21 15:06:21",
+            "modified" : "2013-01-15 09:04:30",
+            "text" : "Yes, but massive unprecedented surveillance keeps people safe.",
+            "replies" : [342, 531]
+        },
+        ...
+    ]
 ~~~
-
-
 
 ## Error codes and messages.
 A typical error packet in terms of JSON-RPC looks like this:
 ~~~
-{ 
-   "jsonrpc": "2.0", 
-   "error": {
-   		"code": -32601, 
-   		"message": "Method not found"
-   }, 
-   "id": "1"
-}
+    "id": "1",
+    "jsonrpc": "2.0", 
+    "error": {
+       "code": -32601, 
+       "message": "Method not found"
+    }
 ~~~
 The fields "jsonrpc", "error" and "id" are considered to be the "header". For the sake of simplicity the following error packet descriptions will only contain the content of the "error" field.
 
 Hence:
 ~~~
-"code": -32601, 
-"message": "Method not found"
+    "code": -32601, 
+    "message": "Method not found"
 ~~~
 The proposed range of the error codes for the Tatoeba project is -1000..-5000.
 For the details on error representation see "5.1 Error object" at [JSON-RPC 2.0 Specification](http://www.jsonrpc.org/specification).
@@ -392,30 +424,30 @@ For the details on error representation see "5.1 Error object" at [JSON-RPC 2.0 
 ### Sentence not found
 The sentence with the given ID could not be found.
 ~~~
-"code": -1010, 
-"message": "Sentence not found"
+    "code": -1010, 
+    "message": "Sentence not found"
 ~~~
 ### Incorrect method version
 The method of the provided version was not found.
 The field "incorrect_ver" reflects the wrong version, requested by user.
 ~~~
-"code": -1020, 
-"message": "Incorrect method version",
-"incorrect_ver": 914
+    "code": -1020, 
+    "message": "Incorrect method version",
+    "incorrect_ver": 914
 ~~~
 ### Incorrect language
 The provided language code was not recognized.
 ~~~
-"code": -1030, 
-"message": "Incorrect language"
+    "code": -1030, 
+    "message": "Incorrect language"
 ~~~
 ### Results range error
 Two possible reasons for this error:   
 1. No results range has been specified (See ["pagination"](http://github.com/trang/tatoeba-api/wiki/Tatoeba-API-specification-2#pagination)).   
 2. Invalid range has been specified.   
 ~~~
-"code": -1040, 
-"message": "No range or wrong range was requested."
+    "code": -1040, 
+    "message": "No range or wrong range was requested."
 ~~~
 
 ## Optimization
