@@ -93,7 +93,7 @@ The "options" field indicates if translations and/or comments are requested.:
 The default value of "options" will be 0x1. The number of direct, indirect translations and comments returned are limited by default. The user will have to explicitly request more (eg by clicking a "see more translations" button). Sentence meta are the fields "tags", "audio", "user_id", and "username", and "comments".
 
 #### _response_
-Here is a sample response which includes full options. A separate request must made to retrieve the comments belonging to the sentence (with the comment id's returned in the meta).
+Here is a sample response which includes full options. A separate request must made to retrieve the comments belonging to the sentence (using the comment id's returned in the meta).
 ~~~
     "version" : 1,
     "total" : 214,
