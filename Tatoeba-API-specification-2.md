@@ -106,32 +106,33 @@ The default value of "options" will be 0x1. The number of direct, indirect trans
             "audio" : 0,
             "user_id" : 789,
             "username" : "snape",
-            "direct": [
-                {
-                    "id" : 234,
-                    "text" : "I am hungry.",
-                    "lang" : "eng",
-                    "tags" : [45, 24, 234, 2434],    
-                    "audio" : 1,
-                    "user_id" : 123,
-                    "username" : "george"
-                },
-                ...
-            ],
-            "indirect" : [
-                {
-                    "id" : 678
-                    "text" : "I want to eat.",
-                    "lang": "eng",
-                    "tags" : [45, 24, 234, 2434],
-                    "audio" : 1,
-                    "user_id" : 345,
-                    "username" : "ballface69"
-                },
-                ...
-            ]
+            "direct": [234, 345, 43],
+            "indirect" : [678, 343, 5]
+        },
+        {
+            "id" : 234,
+            "text" : "I am hungry.",
+            "lang" : "eng",
+            "tags" : [45, 24, 234, 2434],    
+            "audio" : 1,
+            "user_id" : 123,
+            "username" : "george"
         },
         ...
+        {
+            "id" : 678
+            "text" : "I want to eat.",
+            "lang": "eng",
+            "tags" : [45, 24, 234, 2434],
+            "audio" : 1,
+            "user_id" : 345,
+            "username" : "ballface69"
+        },
+        ...
+        ,
+        {
+            // next sentence
+        }
     ]
 ~~~
 
