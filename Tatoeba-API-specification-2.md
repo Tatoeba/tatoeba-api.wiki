@@ -110,7 +110,7 @@ Here is a sample response which includes full options:
             "indirect" : [678, 343, 5]
         },
         {
-            "id" : 234,
+            "id" : 234,          // first direct
             "text" : "I am hungry.",
             "lang" : "eng",
             "tags" : [45, 24, 234, 2434],    
@@ -120,7 +120,7 @@ Here is a sample response which includes full options:
         },
         ...
         {
-            "id" : 678
+            "id" : 678,          // first indirect
             "text" : "I want to eat.",
             "lang": "eng",
             "tags" : [45, 24, 234, 2434],
