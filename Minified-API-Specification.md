@@ -110,3 +110,133 @@ This is the page for the minified version of the API. It's kept separate from th
         }
     ]
 ~~~
+
+## 2) `getSentenceDetails()`
+
+### Request
+~~~
+~~~
+
+### Request _minified_
+~~~
+~~~
+
+### Response
+~~~
+~~~
+
+### Response _minified_
+~~~
+~~~
+
+
+## 3) `getComments()`
+
+### Request
+~~~
+~~~
+
+### Request _minified_
+~~~
+~~~
+
+### Response
+~~~
+~~~
+
+### Response _minified_
+~~~
+~~~
+
+### 4) `getCommentDetails()`
+
+### Request
+~~~
+~~~
+
+### Request _minified_
+~~~
+~~~
+
+### Response
+~~~
+~~~
+
+### Response _minified_
+~~~
+~~~
+
+## 5) `getUserDetails()`
+
+### Request
+~~~
+~~~
+
+### Request _minified_
+~~~
+~~~
+
+### Response
+~~~
+~~~
+
+### Response _minified_
+~~~
+~~~
+
+
+## 6) `getUsers()`
+
+### Request
+~~~
+~~~
+
+### Request _minified_
+~~~
+~~~
+
+### Response
+~~~
+~~~
+
+### Response _minified_
+~~~
+~~~
+
+
+## 7) `fetchWall()`
+
+### Request
+~~~
+~~~
+
+### Request _minified_
+~~~
+~~~
+
+### Response
+~~~
+~~~
+
+### Response _minified_
+~~~
+~~~
+
+
+## 8) `fetchWallThread()`
+
+### Request
+~~~
+~~~
+
+### Request _minified_
+~~~
+~~~
+
+### Response
+~~~
+~~~
+
+### Response _minified_
+~~~
+~~~
