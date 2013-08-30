@@ -72,6 +72,8 @@ Two steps to minify:
 ## Method Reference
 Unless otherwise noted, all "id" fields here exactly the id fields currently registered in the Tatoeba database. "user_id" and "username" is returned with each sentence/comment/message so that the client has only enough information to display the username (the "owner") and construct a link to the user's profile.
 
+_Please pay special attention to what options are available._
+
 ### 1) `search()`
 A search for sentences optionally including their translations. Basically the same thing as the search bar at the top of the page on tatoeba.org
 
@@ -121,7 +123,7 @@ Here is a sample response which includes full options. A separate request must m
         },
         ...
         {
-            "id" : 678,                // first indirect
+            "id" : 678,                 // first indirect
             "text" : "I want to eat.",
             "lang": "eng",
             "tags" : [45, 24, 234, 2434],
@@ -137,7 +139,7 @@ Here is a sample response which includes full options. A separate request must m
     ]
 ~~~
 
-### 2) `getSentenceDetails(int id)`
+### 2) `getSentenceDetails()`
 Request details for a single sentence by id
 
 #### _request_
