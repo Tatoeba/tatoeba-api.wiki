@@ -1,8 +1,8 @@
 This is the page for the minified version of the API. It's kept separate from the main page.
 
-## 1) `search()`
+### 1) `search()`
 
-### Request
+#### Request
 ~~~
     "version" : 1
     "query": "honger",
@@ -12,7 +12,7 @@ This is the page for the minified version of the API. It's kept separate from th
     "options" : 0x1 | 0x2 | 0x4
 ~~~ 
 
-### Request _minified_
+#### Request _minified_
 ~~~
     "v" : 1
     "q": "honger",
@@ -23,7 +23,7 @@ This is the page for the minified version of the API. It's kept separate from th
 ~~~
 
 
-### Response
+#### Response
 ~~~
     "version" : 1,
     "total" : 214,
@@ -67,7 +67,7 @@ This is the page for the minified version of the API. It's kept separate from th
     ]
 ~~~
 
-### Response _minified_
+#### Response _minified_
 ~~~
     "v" : 1,
     "t" : 214,
@@ -111,132 +111,132 @@ This is the page for the minified version of the API. It's kept separate from th
     ]
 ~~~
 
-## 2) `getSentenceDetails()`
+### 2) `getSentenceDetails()`
 
-### Request
+#### Request
 ~~~
 ~~~
 
+#### Request _minified_
+~~~
+~~~
+
+#### Response
+~~~
+~~~
+
+#### Response _minified_
+~~~
+~~~
+
+
+### 3) `getComments()`
+
+#### Request
+~~~
+~~~
+
+#### Request _minified_
+~~~
+~~~
+
+#### Response
+~~~
+~~~
+
+#### Response _minified_
+~~~
+~~~
+
+#### 4) `getCommentDetails()`
+
+#### Request
+~~~
+~~~
+#
 ### Request _minified_
 ~~~
 ~~~
 
-### Response
+#### Response
 ~~~
 ~~~
 
-### Response _minified_
+#### Response _minified_
 ~~~
 ~~~
 
+### 5) `getUserDetails()`
 
-## 3) `getComments()`
-
-### Request
-~~~
-~~~
-
-### Request _minified_
+#### Request
 ~~~
 ~~~
 
-### Response
+#### Request _minified_
 ~~~
 ~~~
 
-### Response _minified_
+#### Response
 ~~~
 ~~~
 
-### 4) `getCommentDetails()`
-
-### Request
-~~~
-~~~
-
-### Request _minified_
-~~~
-~~~
-
-### Response
-~~~
-~~~
-
-### Response _minified_
-~~~
-~~~
-
-## 5) `getUserDetails()`
-
-### Request
-~~~
-~~~
-
-### Request _minified_
-~~~
-~~~
-
-### Response
-~~~
-~~~
-
-### Response _minified_
+#### Response _minified_
 ~~~
 ~~~
 
 
-## 6) `getUsers()`
+### 6) `getUsers()`
 
-### Request
-~~~
-~~~
-
-### Request _minified_
+#### Request
 ~~~
 ~~~
 
-### Response
+#### Request _minified_
 ~~~
 ~~~
 
-### Response _minified_
+#### Response
 ~~~
 ~~~
 
-
-## 7) `fetchWall()`
-
-### Request
-~~~
-~~~
-
-### Request _minified_
-~~~
-~~~
-
-### Response
-~~~
-~~~
-
-### Response _minified_
+#### Response _minified_
 ~~~
 ~~~
 
 
-## 8) `fetchWallThread()`
+### 7) `fetchWall()`
 
-### Request
-~~~
-~~~
-
-### Request _minified_
+#### Request
 ~~~
 ~~~
 
-### Response
+#### Request _minified_
 ~~~
 ~~~
 
-### Response _minified_
+#### Response
+~~~
+~~~
+
+#### Response _minified_
+~~~
+~~~
+
+
+### 8) `fetchWallThread()`
+
+#### Request
+~~~
+~~~
+
+#### Request _minified_
+~~~
+~~~
+
+#### Response
+~~~
+~~~
+
+#### Response _minified_
 ~~~
 ~~~
