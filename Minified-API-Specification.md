@@ -148,7 +148,7 @@ This is the page for the minified version of the API. It's kept separate from th
 ~~~
 ~~~
 
-#### 4) `getCommentDetails()`
+### 4) `getCommentDetails()`
 
 #### Request
 ~~~
