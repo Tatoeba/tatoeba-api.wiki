@@ -298,14 +298,13 @@ Get a user profile by id
 To retrieve a list of users.
 
 #### _request_
+Either "id" or "query" is supplied, not both. If the "id" field is given, then this method returns a list of corresponding users, but if "query is given, this method returns a list of users searched for by this query.
 ~~~
     "version" : 1,
-    "type" : "find" | "byIDs",
     "id" : [34,542,123],
     "page" : [0, 10],
     "query" : "bob smith"
 ~~~
-The "type" filed is used to indicate what you want the method to do: find a specific user by name, or retrieve a set of users by their ID's.
 
 #### _response_
 ~~~
