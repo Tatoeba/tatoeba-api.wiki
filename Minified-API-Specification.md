@@ -393,7 +393,6 @@ This is the page for the minified version of the API. It's kept separate from th
 #### Request
 ~~~
     "version" : 1,
-    "type" : "find" | "byIDs",
     "id" : [34,542,123],
     "page" : [0, 10],
     "query" : "bob smith"
