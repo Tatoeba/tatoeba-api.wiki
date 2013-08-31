@@ -70,7 +70,7 @@ Two steps to minify:
 2. remove all white-space characters.  
 
 ## Method Reference
-Unless otherwise noted, all "id" fields here exactly the id fields currently registered in the Tatoeba database. "user_id" and "username" is returned with each sentence/comment/message so that the client has only enough information to display the username (the "owner") and construct a link to the user's profile.
+Unless otherwise noted, all "id" fields here exactly match the id fields currently registered in the Tatoeba database. "user_id" and "username" is returned with each sentence/comment/message so that the client has only enough information to display the username (the "owner") and construct a link to the user's profile.
 
 _Please pay special attention to what options are available._
 
