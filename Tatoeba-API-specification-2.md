@@ -10,7 +10,7 @@ Versioning the methods helps to provide greater flexibility to the development a
 ### Pagination
 Whenever a processed query generates a long list of results, not all the results are sent back to the client. The client has to specify the required range of the results. If no range is specified, an error is returned.
 
-The range is specified by providing the _startIndex_ and _count_:`"items" : [startIndex, count];`, the item with the _startIndex_ has to be included in the returned array.
+The range is specified by providing the _startIndex_ and _count_:`"page" : [startIndex, count];`, the item with the _startIndex_ has to be included in the returned array.
 ~~~
 "page" : [0, 1];   // this corresponds to the first 2 items of the search results.
 "page" : [30, 10]; // this corresponds to the results 30-39.
@@ -28,7 +28,7 @@ The language encoding is [ISO 639-3](http://en.wikipedia.org/wiki/ISO_639-3), wh
 
 
 ### JSON-RPC header
-A complete JSON-RPC 2.0 Request object includes several mandatory fields:
+A complete JSON-RPC 2.0 request object includes several mandatory fields:
 ~~~
 {  
     "jsonrpc" : "2.0",  
@@ -44,7 +44,7 @@ A complete JSON-RPC 2.0 Request object includes several mandatory fields:
     }  
 }
 ~~~
-The "jsonrcp", "id", and "method" fields are the mandatory part. The "id" field is to correlate the request with the response. The "params" field is where we store the data, the "message". For the rest of this document, the mandatory fields will be omitted and only the "params" field will be illustrated. 
+The "jsonrcp", "id", and "method" fields are the mandatory part, the "header". The "id" field is to correlate the request with the response. The "params" field is where we store the data, the "message". For the rest of this document, the mandatory fields will be omitted and only the "params" field will be illustrated. 
 
 ### Minification
 For transmission the messages will have to be minified. Each method handles its own minification.
