@@ -94,6 +94,11 @@ The "options" field indicates if translations and/or comments are requested.:
 ~~~
 The default value of "options" will be 0x1. The number of direct, indirect translations and comments returned are limited by default (translations aren't paginated). The user will have to explicitly request more (eg by clicking a "see more translations" button). Sentence meta are the fields "tags", "audio", "user_id", and "username", and "comments".
 
+The method can be used in the following way:
+1) Use this method with all options and display the results
+2) Display a "view more direct translations" widget
+3) This widget calls `getSentenceDetials()` with option 0x1
+
 #### _response_
 Here is a sample response which includes full options. A separate request must made to retrieve the comments belonging to the sentence (using the comment id's returned in the meta).
 ~~~
@@ -109,7 +114,7 @@ Here is a sample response which includes full options. A separate request must m
             "user_id" : 789,
             "username" : "snape",         // current owner of the sentence (not the same as author)
             "comments" : [342, 352, 2213],
-            "direct": [234, 345, 43],
+            "direct": [234, 345, 43],     // these fields can get up to 30 entries long
             "indirect" : [678, 343, 5]
         },
         {
@@ -140,21 +145,22 @@ Here is a sample response which includes full options. A separate request must m
 ~~~
 
 ### 2) `getSentenceDetails()`
-Request details for a single sentence by id
+Request details for a single or many sentences, by id.
 
 #### _request_
 ~~~
     "version" : 1,
-    "id": 8341,
+    "id": [8341, 342, 5252]
     "options" : 0x1 | 0x2 | 0x4 
 ~~~
 The following options are supported:
 ~~~
-0x1 = direct translations (limited to 5)
-0x2 = indirect translations (limited to 5)
-0x4 = comments (limited to 8)
+0x1 = no translations or comments
+0x2 = direct translations (limited to 5)
+0x4 = indirect translations (limited to 5)
+0x8 = comments (limited to 8)
 ~~~
-The default value of "options" will be 0x1.
+The default value of "options" will be to include direct and indirect translations. Use 0x1 if retrieving sentences as translations.
 
 #### _response_
 ~~~
