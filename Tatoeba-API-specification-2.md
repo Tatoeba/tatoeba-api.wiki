@@ -237,7 +237,7 @@ Fetch a list of comments specified by their id's
 ~~~
 
 ### 4) `getCommentDetails()`
-Request details for a single comment by id
+Request details for a single comment by id. Used for editing a comment or viewing a particularly long comment.
 
 #### _request_
 ~~~
