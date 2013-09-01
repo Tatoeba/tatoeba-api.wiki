@@ -95,6 +95,7 @@ The "options" field indicates if translations and/or comments are requested.:
 The default value of "options" will be 0x1. The number of direct, indirect translations and comments returned are limited by default (translations aren't paginated). The user will have to explicitly request more (eg by clicking a "see more translations" button). Sentence meta are the fields "tags", "audio", "user_id", and "username", and "comments".
 
 The method can be used in the following way:
+
 1. Use this method with all options and display the results
 2. Display a "view more direct translations" widget
 3. This widget calls `getSentenceDetials()` with option 0x1
