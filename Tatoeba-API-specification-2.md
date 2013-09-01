@@ -279,14 +279,16 @@ Get a user profile by id
 
 
 ### 5) `getUsers()`
-To retrieve a list of users by their id's. Call `getUserProfile()` if you want to display a users profile.
+To retrieve a list of users by their id's. Call `getUserProfile()` if you want to display a users profile. This is mostly used for the members view. See the options below.
 
 #### _request_
 ~~~
     "version" : 1,
-    "id" :  34 | [34,542,123]   // a single int or an array
+    "id" :  34 | [34,542,123],   // a single int or an array
     "page" : [0, 10],
+    "options" : 0x1 | 0x2
 ~~~
+The default option is 0x1, which is intended for the members view where the members need to be ordered by group_id (admin, corpus maintainer, advanced contributer, etc. see [http://www.tatoeba.org/users/all](http://www.tatoeba.org/users/all)). Set to 0x2 if you want to avoid this ordering and get users by their id's.
 
 #### _response_
 ~~~
@@ -412,7 +414,7 @@ Get a wall message by ID with up to 10 replies. If there are more than 10 replie
 ~~~
 
 ### 9) `fetchWallReplies()`
-For getting replies to a wall post. This method is paginated so consecutive calls may be required to get all the replies for a given wall post.
+For getting replies to a wall post. This method is paginated so consecutive calls may be required to get all the replies for a given wall post. This method returns only replies, not replies to replies. If a reply has a reply, the client needs to retrieve that reply.
 
 #### _request_
 ~~~
