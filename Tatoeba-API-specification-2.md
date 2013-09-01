@@ -88,9 +88,9 @@ A search for sentences optionally including their translations. Basically the sa
 ~~~ 
 The "options" field indicates if translations and/or comments are requested.:
 ~~~
-0x1 = direct translations (limited to 5)
-0x2 = indirect translations (limited to 5)
-0x4 = include sentence meta
+0x1 = include sentence meta
+0x2 = direct translations (limited to 5)
+0x4 = indirect translations (limited to 5)
 ~~~
 The default value of "options" will be 0x1. The number of direct, indirect translations and comments returned are limited by default (translations aren't paginated). The user will have to explicitly request more (eg by clicking a "see more translations" button). Sentence meta are the fields "tags", "audio", "user_id", and "username", and "comments".
 
