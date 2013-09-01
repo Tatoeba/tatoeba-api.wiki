@@ -350,7 +350,7 @@ Get recent messages from wall. Use this method to display the most recent messag
 ~~~
     "version" : 1
 ~~~
-This method is not paginated. Since this method is unique to one view, it will always return 8 wall posts with up to 5 replies each. If a wall post has more than 5 replies call `fetchWallReplies()`, which does paginate the replies.
+This method is not paginated. Since this method is unique to one view, it will always return 8 wall posts with up to 5 replies each. If a wall post has more than 5 replies call `fetchWallReplies()`, which does paginate the replies. Does not return replies to replies.
 
 #### _response_
 Note that each post can be a reply and itself have replies, the message structure (shown below) does not indicate the reply structure. The length of the "replies" field indicates how many replies there are.
