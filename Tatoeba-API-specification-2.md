@@ -358,18 +358,16 @@ For searching users by name. This method will return a list of users with _simil
 ~~~
 
 ### 8) `fetchWall()`
-Get messages from wall. Use this method to display the most recent messages on the wall view. For displaying a specific thread (a wall message and all its replies) use `fetchWallThread()`.
+Get recent messages from wall. Use this method to display the most recent messages on the wall view. For displaying a specific thread (a wall message and all its replies) use `fetchWallThread()`.
 
 #### _request_
 ~~~
     "version" : 1
-    "page" : [0,25]
-    "options" : 0x1 | 0x2
 ~~~
-Options default is 0x1, set to 0x2 to include the fields "created", "modified".
+This method is not paginated. Since this method is unique to one view, it will always return 8 wall posts with up to 5 replies each. If a wall post has more than 5 replies call `fetchWallReplies()`, which does paginate the replies.
 
 #### _response_
-A sample response with 0x2 option. Note that each post can be a reply and itself have replies, the message structure (shown below) does not indicate the reply structure.
+Note that each post can be a reply and itself have replies, the message structure (shown below) does not indicate the reply structure. The length of the "replies" field indicates how many replies there are.
 ~~~
     "wallPosts" : [
         {
@@ -395,7 +393,7 @@ A sample response with 0x2 option. Note that each post can be a reply and itself
 ~~~
 
 ### 9) `fetchWallThread()`
-Get a wall message by ID with all it's replies
+Get a wall message by ID with up to 10 replies. If there are more than 10 replies, call `fetchWallReplies()`.
 
 #### _request_
 ~~~
@@ -428,6 +426,44 @@ Get a wall message by ID with all it's replies
         ...
     ]
 ~~~
+
+### 10) `fetchWallReplies()`
+For getting replies to a wall post. This method is paginated so consecutive calls may be required to get all the replies for a given wall post.
+
+#### _request_
+~~~
+    "version" = 1,
+    "wallPost_id" = 34234   // id of wall post
+    "page" = [0,43]         // paginate the replies
+~~~
+
+#### _response_
+A paginated list of wall replies will be returned. 
+~~~
+    "version" : 1,
+    "wallPosts" : [
+        {
+            "id" : 3432,
+            "user_id" : 1,
+            "username" : "sarah",
+            "created" : "2011-12-21 15:06:21",
+            "modified" : "2013-01-15 09:04:30",
+            "text" : "The US government spies on the entire world.",
+            "replies" : [3324, 42422, 543534]
+        },
+        {
+            "id" : 3324,
+            "user_id" : 1,
+            "username" : "sarah",
+            "created" : "2011-12-21 15:06:21",
+            "modified" : "2013-01-15 09:04:30",
+            "text" : "Yes, but massive unprecedented surveillance keeps people safe.",
+            "replies" : [342, 531]
+        },
+        ...
+    ]
+~~~
+
 
 ## Error codes and messages.
 A typical error packet in terms of JSON-RPC looks like this:
