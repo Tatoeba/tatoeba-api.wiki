@@ -263,7 +263,7 @@ Request details for a single comment by id
 ~~~
 
 
-### 5)  `getUserDetails()`
+### 5)  `getUserProfile()`
 Get a user profile by id
 
 #### _request_
@@ -295,15 +295,13 @@ Get a user profile by id
 
 
 ### 6) `getUsers()`
-To retrieve a list of users.
+To retrieve a list of users by their id's.
 
 #### _request_
-Either "id" or "query" is supplied, not both. If the "id" field is given, then this method returns a list of corresponding users, but if "query is given, this method returns a list of users searched for by this query.
 ~~~
     "version" : 1,
-    "id" : [34,542,123],
+    "id" :  34 | [34,542,123]   // a single int or an array
     "page" : [0, 10],
-    "query" : "bob smith"
 ~~~
 
 #### _response_
@@ -328,9 +326,39 @@ Either "id" or "query" is supplied, not both. If the "id" field is given, then t
     ]
 ~~~
 
+### 7) `searchUsers()`
+For searching users by name. This method will return a list of users with _similar names_ so it won't return enough information to display a user profile. After you find the right user, call `getUserProfile()` to display the profile.
 
-### 7) `fetchWall()`
-Get messages from wall
+#### _request_
+~~~
+    "version" : 1,
+    "query" : "bob smith"    // username 
+    "page" : [0, 10],
+~~~
+
+### _response_
+~~~
+    "users" : [
+        {
+            "id" : 34,
+            "group_id" : 2,
+            "username" : "bob smith",
+            "since" : "2011-12-20 13:01:43",
+            "img" : "http://www.tatoeba.org/img/usrs/465465.jpg",
+        },
+        {
+            "id" : 542,
+            "group_id" : 2,
+            "username" : "bobby smith",
+            "since" : "2011-12-20 13:01:43",
+            "img" : "http://www.tatoeba.org/img/usrs/232.jpg",
+        },
+        ...
+    ]
+~~~
+
+### 8) `fetchWall()`
+Get messages from wall. Use this method to display the most recent messages on the wall view. For displaying a specific thread (a wall message and all its replies) use `fetchWallThread()`.
 
 #### _request_
 ~~~
@@ -366,7 +394,7 @@ A sample response with 0x2 option. Note that each post can be a reply and itself
     ]
 ~~~
 
-### 8) `fetchWallThread()`
+### 9) `fetchWallThread()`
 Get a wall message by ID with all it's replies
 
 #### _request_
