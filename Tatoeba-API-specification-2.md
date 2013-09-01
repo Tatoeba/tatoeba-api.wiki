@@ -295,7 +295,7 @@ Get a user profile by id
 
 
 ### 6) `getUsers()`
-To retrieve a list of users by their id's.
+To retrieve a list of users by their id's. Call `getUserProfile()` if you want to display a users profile.
 
 #### _request_
 ~~~
