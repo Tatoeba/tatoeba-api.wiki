@@ -323,6 +323,7 @@ For searching users by name. This method will return a list of users with _simil
 ~~~
 
 ### _response_
+Same response as `getUsers()`
 ~~~
     "users" : [
         {
