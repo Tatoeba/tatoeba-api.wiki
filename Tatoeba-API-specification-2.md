@@ -98,7 +98,7 @@ This method can be used in the following way:
 
 1. Use this method with all options and display the results
 2. Display a "view more direct translations" widget
-3. This widget calls `getSentenceDetials()` with option 0x1
+3. This widget calls `getSentenceDetials()` with option 0x1 and pass the id's of the translations you want
 4. Use these results to display more translations
 5. Likewise with comments
 
