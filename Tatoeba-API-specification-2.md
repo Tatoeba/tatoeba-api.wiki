@@ -95,9 +95,11 @@ The "options" field indicates if translations and/or comments are requested.:
 The default value of "options" will be 0x1. The number of direct, indirect translations and comments returned are limited by default (translations aren't paginated). The user will have to explicitly request more (eg by clicking a "see more translations" button). Sentence meta are the fields "tags", "audio", "user_id", and "username", and "comments".
 
 The method can be used in the following way:
-1) Use this method with all options and display the results
-2) Display a "view more direct translations" widget
-3) This widget calls `getSentenceDetials()` with option 0x1
+1. Use this method with all options and display the results
+2. Display a "view more direct translations" widget
+3. This widget calls `getSentenceDetials()` with option 0x1
+4. Use these results to display more translations
+5. Likewise with comments
 
 #### _response_
 Here is a sample response which includes full options. A separate request must made to retrieve the comments belonging to the sentence (using the comment id's returned in the meta).
@@ -222,6 +224,7 @@ Fetch a list of comments specified by their id's
 ~~~
     "version" : 1,
     "id" : [32, 5426, 21]
+    "options" : 0x1 | 0x2
 ~~~
 
 #### _response_
@@ -242,34 +245,8 @@ Fetch a list of comments specified by their id's
     ]
 ~~~
 
-### 4) `getCommentDetails()`
-Request details for a single comment by id. Used for editing a comment or viewing a particularly long comment.
 
-#### _request_
-~~~
-    "version" : 1,
-    "id": 465
-~~~
-
-#### _response_
-~~~
-    "version" : 1,
-    "comment" : [
-         {
-             "id" : 465,
-             "sentence_id" : 5352,
-             "lang" : "en",
-             "text" : "This sentence is wrong.",
-             "user_id" : 1,
-             "username" : "lydia",
-             "created" : "2011-12-20 13:01:43",
-             "modified" : "2011-12-20 13:01:43"
-        }
-    ]
-~~~
-
-
-### 5)  `getUserProfile()`
+### 4)  `getUserProfile()`
 Get a user profile by id
 
 #### _request_
@@ -300,7 +277,7 @@ Get a user profile by id
 ~~~
 
 
-### 6) `getUsers()`
+### 5) `getUsers()`
 To retrieve a list of users by their id's. Call `getUserProfile()` if you want to display a users profile.
 
 #### _request_
@@ -332,7 +309,7 @@ To retrieve a list of users by their id's. Call `getUserProfile()` if you want t
     ]
 ~~~
 
-### 7) `searchUsers()`
+### 6) `searchUsers()`
 For searching users by name. This method will return a list of users with _similar names_ so it won't return enough information to display a user profile. After you find the right user, call `getUserProfile()` to display the profile.
 
 #### _request_
@@ -363,7 +340,7 @@ For searching users by name. This method will return a list of users with _simil
     ]
 ~~~
 
-### 8) `fetchWall()`
+### 7) `fetchWall()`
 Get recent messages from wall. Use this method to display the most recent messages on the wall view. For displaying a specific thread (a wall message and all its replies) use `fetchWallThread()`.
 
 #### _request_
@@ -398,7 +375,7 @@ Note that each post can be a reply and itself have replies, the message structur
     ]
 ~~~
 
-### 9) `fetchWallThread()`
+### 8) `fetchWallThread()`
 Get a wall message by ID with up to 10 replies. If there are more than 10 replies, call `fetchWallReplies()`.
 
 #### _request_
@@ -433,7 +410,7 @@ Get a wall message by ID with up to 10 replies. If there are more than 10 replie
     ]
 ~~~
 
-### 10) `fetchWallReplies()`
+### 9) `fetchWallReplies()`
 For getting replies to a wall post. This method is paginated so consecutive calls may be required to get all the replies for a given wall post.
 
 #### _request_
