@@ -452,7 +452,7 @@ A paginated list of wall replies will be returned.
 ~~~
 
 
-## Error codes and messages.
+## Error codes and messages
 A typical error packet in terms of JSON-RPC looks like this:
 ~~~
     "id": "1",
