@@ -1,6 +1,5 @@
 ## Introduction
 The Tatoeba API uses JSON-RPC 2.0 as its protocol: http://www.jsonrpc.org/specification
-Tatoeba
 
 ### API and protocol versioning
 Each request and response must contain a version field which indicates which version of the given method is wanted:
