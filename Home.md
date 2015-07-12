@@ -1,3 +1,3 @@
 # Warning
 
-The content of this wiki is outadated. The pages are kept here only as archives.
+The content of this wiki is outdated. The pages are kept here only as archives.
